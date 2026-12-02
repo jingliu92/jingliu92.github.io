@@ -2,10 +2,10 @@
     <div class="col">
         <div class="card border-0 shadow-sm bg-white">
             <div class="card-body p-4">
-                <div class="row" data-masonry='{"percentPosition": true }'>
+                <div class="row">
 
                     {% if site.data.profile.education %}
-                    <div class="col-lg-6">
+                    <div class="col-12">
                         <div class="mx-2 my-1">
                             <h6>Education</h6>
                             <ul class="list-unstyled mb-1">
@@ -17,13 +17,14 @@
                                          class="mr-2 mt-1">
 
                                     <div class="media-body">
-                                        <div class="d-flex align-items-baseline">
-                                            <div class="flex-grow-1">
+                                        <div class="d-flex align-items-baseline justify-content-between">
+                                            <span style="white-space: nowrap;">
                                                 {{ item.name }}
-                                            </div>
-                                            <div class="small no-break ml-3 text-right">
+                                            </span>
+                                            <span class="small ml-3 text-right"
+                                                  style="white-space: nowrap;">
                                                 <em>{{ item.date }}</em>
-                                            </div>
+                                            </span>
                                         </div>
 
                                         <div class="small">{{ item.dept }}</div>
@@ -37,7 +38,7 @@
                     {% endif %}
 
                     {% if site.data.profile.experience %}
-                    <div class="col-lg-6">
+                    <div class="col-12">
                         <div class="mx-2 my-1">
                             <h6>Experience</h6>
                             <ul class="list-unstyled mb-1">
@@ -49,13 +50,14 @@
                                          class="mr-2 mt-1">
 
                                     <div class="media-body">
-                                        <div class="d-flex align-items-baseline">
-                                            <div class="flex-grow-1">
+                                        <div class="d-flex align-items-baseline justify-content-between">
+                                            <span style="white-space: nowrap;">
                                                 {{ item.name }}
-                                            </div>
-                                            <div class="small no-break ml-3 text-right">
+                                            </span>
+                                            <span class="small ml-3 text-right"
+                                                  style="white-space: nowrap;">
                                                 <em>{{ item.date }}</em>
-                                            </div>
+                                            </span>
                                         </div>
 
                                         <div class="small">{{ item.dept }}</div>
