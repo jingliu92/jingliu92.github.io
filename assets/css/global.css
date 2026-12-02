@@ -201,3 +201,14 @@ html[data-theme="dark"] a {
     text-decoration: none;
     font-size: 1.1rem;
 }
+
+/* Publication author names */
+html[data-theme="dark"] .text-body {
+    color: #E1E7EF !important;
+}
+
+/* Bold author name */
+html[data-theme="dark"] .text-body strong {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
