@@ -152,78 +152,44 @@ div.lazy {
 }
 
 
-/* =========================================
+/* ================================
    Dark / Light Mode
-========================================= */
+================================ */
 
-/* ---------- Light Mode ---------- */
-
+/* Light mode */
 html[data-theme="light"] body {
     background-color: #ffffff !important;
     color: #212529;
 }
 
-html[data-theme="light"] .navbar {
-    background-color: #ffffff;
-}
-
-html[data-theme="light"] .card,
-html[data-theme="light"] .bg-white {
-    background-color: #ffffff !important;
-    color: #212529;
-}
-
-html[data-theme="light"] .bg-light {
-    background-color: #f8f9fa !important;
-}
-
-
-/* ---------- Dark Mode ---------- */
-
-/* Main background */
+/* Dark mode */
 html[data-theme="dark"] body {
-    background-color: #263342 !important;
-    color: #E1E7EF !important;
+    background-color: #202936 !important;
+    color: #E2E8F0 !important;
 }
 
 /* Navbar */
 html[data-theme="dark"] .navbar {
-    background-color: #303F51 !important;
-    border-color: #46566A !important;
+    background-color: #293545 !important;
 }
 
 html[data-theme="dark"] .navbar-brand,
 html[data-theme="dark"] .nav-link,
 html[data-theme="dark"] .navbar-toggler {
-    color: #E1E7EF !important;
+    color: #E2E8F0 !important;
 }
 
-/* Cards and sections */
+/* Cards */
 html[data-theme="dark"] .card,
 html[data-theme="dark"] .bg-white,
 html[data-theme="dark"] .bg-light {
-    background-color: #303F51 !important;
-    color: #E1E7EF !important;
+    background-color: #293545 !important;
+    color: #E2E8F0 !important;
 }
 
-/* Headings and text */
-html[data-theme="dark"] h1,
-html[data-theme="dark"] h2,
-html[data-theme="dark"] h3,
-html[data-theme="dark"] h4,
-html[data-theme="dark"] h5,
-html[data-theme="dark"] h6,
-html[data-theme="dark"] p,
-html[data-theme="dark"] li,
-html[data-theme="dark"] span,
-html[data-theme="dark"] label {
-    color: #E1E7EF;
-}
-
-/* Secondary text */
-html[data-theme="dark"] .text-muted,
-html[data-theme="dark"] small {
-    color: #B0BAC8 !important;
+/* Text */
+html[data-theme="dark"] .text-muted {
+    color: #B0BEC5 !important;
 }
 
 /* Links */
@@ -231,39 +197,8 @@ html[data-theme="dark"] a {
     color: #8AB4F8;
 }
 
-html[data-theme="dark"] a:hover {
-    color: #B6D2FF;
-}
-
-/* Borders and dividers */
-html[data-theme="dark"] hr,
-html[data-theme="dark"] .border,
-html[data-theme="dark"] .card {
-    border-color: #46566A !important;
-}
-
 /* Theme toggle */
 #theme-toggle {
     text-decoration: none;
     font-size: 1.1rem;
-    border: none;
-    background: transparent;
-}
-
-html[data-theme="dark"] #theme-toggle {
-    color: #E1E7EF !important;
-}
-
-/* Form controls */
-html[data-theme="dark"] input,
-html[data-theme="dark"] textarea,
-html[data-theme="dark"] select {
-    background-color: #263342;
-    color: #E1E7EF;
-    border-color: #46566A;
-}
-
-html[data-theme="dark"] input::placeholder,
-html[data-theme="dark"] textarea::placeholder {
-    color: #B0BAC8;
 }
