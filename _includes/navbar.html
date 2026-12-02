@@ -6,7 +6,13 @@
         </button>
 
         <div class="collapse navbar-collapse" id="navbarResponsive">
-            <ul class="navbar-nav ml-auto">
+            <button id="theme-toggle"
+                class="btn btn-sm ml-auto mr-2"
+                type="button"
+                aria-label="Toggle dark mode"
+                title="Toggle dark mode">
+                <i class="fas fa-moon"></i>
+            </button>
                 {% for item in site.data.navigation.pages %}
                 <li class="nav-item {% if item.name == page.navbar_title or include.active_page == item.name %}active{% endif %}">
                     <a class="nav-link" href="{{ item.url | relative_url }}"
