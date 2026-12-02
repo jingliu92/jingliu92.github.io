@@ -152,6 +152,7 @@ div.lazy {
 }
 
 
+
 /* ================================
    Dark / Light Mode
 ================================ */
@@ -164,37 +165,37 @@ html[data-theme="light"] body {
 
 /* Dark mode */
 html[data-theme="dark"] body {
-    background-color: #121212 !important;
-    color: #e0e0e0 !important;
+    background-color: #202936 !important;
+    color: #E2E8F0 !important;
 }
 
 /* Navbar */
 html[data-theme="dark"] .navbar {
-    background-color: #1e1e1e !important;
+    background-color: #293545 !important;
 }
 
 html[data-theme="dark"] .navbar-brand,
 html[data-theme="dark"] .nav-link,
 html[data-theme="dark"] .navbar-toggler {
-    color: #e0e0e0 !important;
+    color: #E2E8F0 !important;
 }
 
 /* Cards */
 html[data-theme="dark"] .card,
 html[data-theme="dark"] .bg-white,
 html[data-theme="dark"] .bg-light {
-    background-color: #1e1e1e !important;
-    color: #e0e0e0 !important;
+    background-color: #293545 !important;
+    color: #E2E8F0 !important;
 }
 
 /* Text */
 html[data-theme="dark"] .text-muted {
-    color: #adb5bd !important;
+    color: #B0BEC5 !important;
 }
 
 /* Links */
 html[data-theme="dark"] a {
-    color: #6ea8fe;
+    color: #8AB4F8;
 }
 
 /* Theme toggle */
@@ -202,3 +203,4 @@ html[data-theme="dark"] a {
     text-decoration: none;
     font-size: 1.1rem;
 }
+
