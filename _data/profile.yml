@@ -1,11 +1,11 @@
-primary_name: "Jing Liu"
+primary_name: "Jing Liu, Ph.D."
 secondary_name: "Jane"
 navbar_name: "Jing Liu"
 
 positions:
 - name: Bioinformatics Research Scientist
 - name: Institute for Environmental Health
-  logo: /assets/images/badges/MIT_Social_circle.png  # Logo is optional
+  #logo: /assets/images/badges/MIT_Social_circle.png  # Logo is optional
 
 
 #email: "your@email.com"
