@@ -151,8 +151,54 @@ div.lazy {
     }
 }
 
-/* Active navigation item */
-.navbar-light .navbar-nav .nav-item.active .nav-link {
-    color: #007bff !important;
-    font-weight: 700 !important;
+
+/* ================================
+   Dark / Light Mode
+================================ */
+
+/* Light mode */
+html[data-theme="light"] body {
+    background-color: #ffffff !important;
+    color: #212529;
+}
+
+/* Dark mode */
+html[data-theme="dark"] body {
+    background-color: #121212 !important;
+    color: #e0e0e0 !important;
+}
+
+/* Navbar */
+html[data-theme="dark"] .navbar {
+    background-color: #1e1e1e !important;
+}
+
+html[data-theme="dark"] .navbar-brand,
+html[data-theme="dark"] .nav-link,
+html[data-theme="dark"] .navbar-toggler {
+    color: #e0e0e0 !important;
+}
+
+/* Cards */
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .bg-light {
+    background-color: #1e1e1e !important;
+    color: #e0e0e0 !important;
+}
+
+/* Text */
+html[data-theme="dark"] .text-muted {
+    color: #adb5bd !important;
+}
+
+/* Links */
+html[data-theme="dark"] a {
+    color: #6ea8fe;
+}
+
+/* Theme toggle */
+#theme-toggle {
+    text-decoration: none;
+    font-size: 1.1rem;
 }
