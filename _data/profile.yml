@@ -1,5 +1,5 @@
 primary_name: "Jing Liu, Ph.D."
-secondary_name: "Jane"
+#secondary_name: "Jane"
 navbar_name: "Jing Liu"
 
 positions:
@@ -9,7 +9,7 @@ positions:
   #logo: /assets/images/badges/MIT_Social_circle.png  # Logo is optional
 
 
-#email: "your@email.com"
+email: "jing.liu0802@gmail.com"
 # cv_link: link-to-your-cv-file
 gscholar: x4QIXeEAAAAJ  # This is an example, replace it with your own Google Scholar ID
 github: https://github.com/jingliu92
