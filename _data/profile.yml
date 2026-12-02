@@ -33,14 +33,21 @@ short_bio: >-
 portrait_url: /assets/images/photos/portrait6.jpg
 
 education:
-- name: Georgia Institute of Technology
-  logo: /assets/images/badges/gt.png
-  position: >- 
-    Department of Computer Science <br/>
-  date: Sep. 2026 - present
+#- name: Georgia Institute of Technology
+  #logo: /assets/images/badges/gt.png
+ # position: >- 
+   # Department of Computer Science <br/>
+   # Master Student 
+ # date: Sep. 2026 - present
 
 - name: Oklahoma State University
   logo: /assets/images/badges/osu.png
   position: >- 
     Ph.D in Animal Science (Bioinformatics, Microbiology)
   date: May. 2019 - Aug. 2024
+
+- name: Nanjing Agricultural University
+  logo: /assets/images/badges/nau.png
+  position: >- 
+    Master in Animal Science (Microbiology)
+  date: Sep. 2014 - July. 2018
