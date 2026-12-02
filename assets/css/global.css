@@ -151,8 +151,8 @@ div.lazy {
     }
 }
 
-/* Highlight active navigation item */
-.navbar .nav-link.active {
+/* Active navigation item */
+.navbar-light .navbar-nav .nav-item.active .nav-link {
     color: #007bff !important;
     font-weight: 700 !important;
 }
