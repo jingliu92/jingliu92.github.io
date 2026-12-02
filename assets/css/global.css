@@ -151,7 +151,53 @@ div.lazy {
     }
 }
 
-/* Homepage profile name */
-.text-profile-name {
-    font-size: 1.3rem !important;
+/* ================================
+   Dark / Light Mode
+================================ */
+
+/* Light mode */
+html[data-theme="light"] body {
+    background-color: #ffffff !important;
+    color: #212529;
+}
+
+/* Dark mode */
+html[data-theme="dark"] body {
+    background-color: #202936 !important;
+    color: #E2E8F0 !important;
+}
+
+/* Navbar */
+html[data-theme="dark"] .navbar {
+    background-color: #293545 !important;
+}
+
+html[data-theme="dark"] .navbar-brand,
+html[data-theme="dark"] .nav-link,
+html[data-theme="dark"] .navbar-toggler {
+    color: #E2E8F0 !important;
+}
+
+/* Cards */
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .bg-light {
+    background-color: #293545 !important;
+    color: #E2E8F0 !important;
+}
+
+/* Text */
+html[data-theme="dark"] .text-muted {
+    color: #B0BEC5 !important;
+}
+
+/* Links */
+html[data-theme="dark"] a {
+    color: #8AB4F8;
+}
+
+/* Theme toggle */
+#theme-toggle {
+    text-decoration: none;
+    font-size: 1.1rem;
 }
