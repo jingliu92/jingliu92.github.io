@@ -151,7 +151,8 @@ div.lazy {
     }
 }
 
-/* Homepage profile name */
-.text-profile-name {
-    font-size: 1.3rem !important;
+/* Highlight active navigation item */
+.navbar .nav-link.active {
+    color: #007bff !important;
+    font-weight: 700 !important;
 }
