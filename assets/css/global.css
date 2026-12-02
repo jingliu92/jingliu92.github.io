@@ -164,7 +164,7 @@ html[data-theme="light"] body {
 
 /* Dark mode */
 html[data-theme="dark"] body {
-    background-color: #202936 !important;
+    background-color: #272a2e !important;
     color: #E2E8F0 !important;
 }
 
