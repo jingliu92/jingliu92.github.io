@@ -20,12 +20,9 @@ orcid: 0009-0003-8029-4618
 short_bio_text_justify: false
 short_bio: >-
   <p>
-   I'm a Bioinformatics Research Scientist at the [IEH Laboratories and Consulting Group](https://www.iehinc.com/) in Seattle, Washington. I earned my Ph.D. from Oklahoma State University, where I specialized in integrating **wet-lab** and **bioinformatic**s approaches to develop **microbiome-based** alternatives to antibiotics.
-  </p>
+   I am a Bioinformatics Research Scientist at <a href="https://www.iehinc.com/" target="_blank">IEH</a>. I received my Ph.D. in Animal Science, specializing in Microbiology and Bioinformatics, from Oklahoma State University in 2024. My current work focuses on microbial genomics, bioinformatics, and genomic surveillance of foodborne pathogens. I develop bioinformatics pipelines for genome characterization, virulence profiling, toxin subtyping, comparative genomic analysis, and the identification of potential PCR targets for molecular detection and pathogen surveillance.
   <p>
-    There are various patterns of a bicolour cat. These range from the Van-patterned (colour on the crown of the head 
-    and the tail only) to a solid colour with a throat locket or medallion. Bicolour coats are found in many cat breeds, 
-    as well as being common in domestic longhair and domestic shorthair cats.
+   I am also interested in artificial intelligence (AI), machine learning (ML), and large language models (LLMs), particularly in developing multi-agent AI systems for pathogen surveillance, with a focus on integrating genomic and epidemiological data, identifying emerging threats, and improving pathogen monitoring and risk assessment.
   </p>
 
 portrait_url: /assets/images/photos/portrait6.jpg
