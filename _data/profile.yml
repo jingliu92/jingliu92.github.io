@@ -5,6 +5,7 @@ navbar_name: "Jing Liu"
 positions:
 - name: Bioinformatics Research Scientist
 - name: Institute for Environmental Health
+- name: Seattle, WA
   #logo: /assets/images/badges/MIT_Social_circle.png  # Logo is optional
 
 
@@ -27,7 +28,7 @@ short_bio: >-
     as well as being common in domestic longhair and domestic shorthair cats.
   </p>
 
-portrait_url: /assets/images/photos/portrait.jpg
+portrait_url: /assets/images/photos/portrait2.jpg
 
 education:
 - name: Georgia Institute of Technology
