@@ -4,10 +4,10 @@ pages:
 - name: Home
   url: /
 - name: Portfolio
-  url: /portfolio
+  url: /portfolio.html
 - name: Blog
-  url: /blog
+  url: /blog.html
 - name: Study Notes
-  url: /study_notes
+  url: /notes.html
 - name: Publications
   url: /publications.html
