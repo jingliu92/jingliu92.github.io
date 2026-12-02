@@ -20,7 +20,9 @@ orcid: 0009-0003-8029-4618
 short_bio_text_justify: false
 short_bio: >-
   <p>
-   I am a Bioinformatics Research Scientist at <a href="https://www.iehinc.com/" target="_blank">IEH</a>. I received my Ph.D. in Animal Science, specializing in Microbiology and Bioinformatics, from Oklahoma State University. 
+   I am a Bioinformatics Research Scientist at <a href="https://www.iehinc.com/" target="_blank">IEH</a>. 
+  <p>
+   I received my Ph.D. in Animal Science, specializing in Microbiology and Bioinformatics, from Oklahoma State University. 
   <p>
    My current work focuses on developing and applying bioinformatics approaches and computational pipelines for large-scale microbial genomic data analysis. 
    This includes genomic characterization, virulence gene profiling, toxin subtyping, comparative genomics, and the identification of potential PCR targets for molecular detection. 
