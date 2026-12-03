@@ -8,6 +8,10 @@ description: Introduction to machine learning concepts and approaches.
 reading_time: 20
 permalink: /study-notes/ml4t/chapter-01/
 navbar_title: Study Notes
+tags:
+  - RL
+  - Q-Learning
+  - MDP
 
 ---
 
