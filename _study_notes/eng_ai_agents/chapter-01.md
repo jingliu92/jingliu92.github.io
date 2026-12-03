@@ -3,7 +3,7 @@ layout: study_note
 title: Introduction — What Are Agentic Systems?
 course_id: eng_ai_agents
 chapter_number: 1
-date: 2026-12-01
+date: 2026-12-02
 description: A brief history of agents, and the anatomy of an agent: LLM core, reasoning, memory, tools, and environment.
 reading_time: 20
 permalink: /study-notes/eng_ai_agents/chapter-01/
