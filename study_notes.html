@@ -228,17 +228,17 @@ permalink: /study_notes.html
 
 
 /* ========================================
-   Course Cards
+   Course Cards - Compact Layout
 ======================================== */
 
 .study-courses-section {
-  padding: 38px 0 20px;
+  padding: 28px 0 20px;
 }
 
 .study-course-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px 32px;
+  gap: 22px 26px;
 }
 
 .study-course-link {
@@ -249,20 +249,19 @@ permalink: /study_notes.html
 
 .study-course-card {
   height: 100%;
-  min-height: 190px;
-  padding: 27px 30px;
+  min-height: 150px;
+  padding: 20px 24px;
   border-radius: 6px;
   background: var(--global-card-bg-color, #fff);
   border: 1px solid var(--global-divider-color, #e5e5e5);
-  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.13);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .study-course-link:hover .study-course-card {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.17);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
 }
-
 
 /* Course category and title */
 
@@ -270,34 +269,32 @@ permalink: /study_notes.html
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 28px;
+  gap: 15px;
 }
 
 .study-course-category {
   color: #b044a0;
-  font-size: 1.25rem;
+  font-size: 1.05rem;
   font-weight: 400;
-  line-height: 1.4;
+  line-height: 1.3;
 }
 
 .study-course-card h2 {
-  font-size: 2rem;
+  font-size: 1.65rem;
   line-height: 1.3;
   font-weight: 500;
-  margin: 0 0 18px;
+  margin: 0 0 14px;
   color: var(--global-text-color, #222);
 }
-
 
 /* Course description */
 
 .study-course-description {
-  font-size: 1rem;
-  line-height: 1.55;
-  margin: 0 0 24px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  margin: 0 0 18px;
   color: var(--global-text-color, #333);
 }
-
 
 /* Course metadata */
 
@@ -305,8 +302,8 @@ permalink: /study_notes.html
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  font-size: 0.9rem;
+  gap: 7px;
+  font-size: 0.85rem;
   color: #888;
   margin-top: auto;
 }
@@ -419,11 +416,11 @@ permalink: /study_notes.html
 html[data-theme="dark"] .study-course-card {
   background: var(--global-card-bg-color, #1e1e1e);
   border-color: var(--global-divider-color, #444);
-  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
 }
 
 html[data-theme="dark"] .study-course-link:hover .study-course-card {
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.4);
 }
 
 html[data-theme="dark"] .study-course-card h2,
@@ -469,24 +466,24 @@ html[data-theme="dark"] .study-result-course-title a {
 
   .study-course-grid {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 16px;
   }
 
   .study-course-card {
-    min-height: 150px;
-    padding: 22px;
+    min-height: 130px;
+    padding: 18px 20px;
   }
 
   .study-course-card-header {
-    gap: 20px;
+    gap: 12px;
   }
 
   .study-course-category {
-    font-size: 1.1rem;
+    font-size: 1rem;
   }
 
   .study-course-card h2 {
-    font-size: 1.6rem;
+    font-size: 1.4rem;
   }
 
 }
