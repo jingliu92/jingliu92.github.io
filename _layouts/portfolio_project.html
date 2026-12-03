@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <!-- Template: https://github.com/luost26/academic-homepage -->
 
@@ -10,18 +10,15 @@
     <title>{{ page.title }} - {{ site.data.profile.navbar_name }}</title>
 
     <!-- Stylesheets -->
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/css/bootstrap.min.css"
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/css/bootstrap.min.css"
           integrity="sha512-P5MgMn1jBN01asBgU0z60Qk4QxiXo86+wlFahKrsQf37c9cro517WzVSPPV1tDKzhku2iJ2FVgL67wG03SGnNA=="
           crossorigin="anonymous" />
 
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
           integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
           crossorigin="anonymous">
 
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.1/css/academicons.min.css"
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.1/css/academicons.min.css"
           integrity="sha512-b1ASx0WHgVFL5ZQhTgiPWX+68KjS38Jk87jg7pe+qC7q9YkEtFq0z7xCglv7qGIs/68d3mAp+StfC8WKC5SSAg=="
           crossorigin="anonymous" />
 
@@ -32,28 +29,19 @@
           rel="stylesheet">
 
     <!-- Math and Code -->
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
           integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+"
           crossorigin="anonymous">
 
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css"
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css"
           crossorigin="anonymous">
 
-    <link rel="stylesheet"
-          href="{{ '/assets/css/global.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/global.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}">
 
-    <link rel="stylesheet"
-          href="{{ '/assets/css/blog.css' | relative_url }}">
-
-    <!-- =================================
-         Portfolio Project - Dark Mode
-    ================================== -->
-
+    <!-- Portfolio Project Dark Mode Styles -->
     <style>
 
-        /* Page background */
         html[data-theme="dark"] body.bg-light {
             background-color: #202C3A !important;
             color: #E1E7EF !important;
@@ -65,7 +53,7 @@
             color: #E1E7EF !important;
         }
 
-        /* Article title and headings */
+        /* Article headings */
         html[data-theme="dark"] .blog-main h1,
         html[data-theme="dark"] .blog-main h2,
         html[data-theme="dark"] .blog-main h3,
@@ -75,14 +63,14 @@
             color: #E1E7EF !important;
         }
 
-        /* Article content */
+        /* Article text */
         html[data-theme="dark"] .blog-content,
         html[data-theme="dark"] .blog-content p,
         html[data-theme="dark"] .blog-content li {
             color: #E1E7EF;
         }
 
-        /* Article links */
+        /* Links */
         html[data-theme="dark"] .blog-content a {
             color: #8AB4F8;
         }
@@ -102,7 +90,7 @@
             color: #E1E7EF !important;
         }
 
-        /* Table of Contents sidebar */
+        /* Table of Contents */
         html[data-theme="dark"] .blog-toc-sidebar {
             color: #E1E7EF;
             border-color: #405064;
@@ -157,7 +145,7 @@
             color: #F0B8D0;
         }
 
-        /* KaTeX math */
+        /* Math */
         html[data-theme="dark"] .blog-content .katex {
             color: #E1E7EF;
         }
@@ -194,7 +182,6 @@
                             {% if page.tags %}
 
                                 <span class="ml-3">
-
                                     <i class="fas fa-tags"></i>
 
                                     {% for tag in page.tags %}
@@ -210,7 +197,6 @@
                         </div>
 
                     </header>
-
 
                     <!-- Article Content -->
                     <div class="blog-content">
@@ -252,7 +238,7 @@
     <script src="//cdnjs.cloudflare.com/ajax/libs/jquery.lazy/1.7.9/jquery.lazy.min.js"></script>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
-            integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+            integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhZsWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
             crossorigin="anonymous"></script>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/js/bootstrap.min.js"
@@ -267,13 +253,11 @@
 
     <script src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
 
-    <script defer
-            src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
             integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg"
             crossorigin="anonymous"></script>
 
-    <script defer
-            src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
             integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk"
             crossorigin="anonymous"></script>
 
@@ -284,8 +268,7 @@
             crossorigin="anonymous"></script>
 
 
-    <!-- Math and Syntax Highlighting -->
-
+    <!-- Math Rendering -->
     <script>
         document.addEventListener("DOMContentLoaded", function() {
 
@@ -303,16 +286,54 @@
     </script>
 
 
-    <!-- Site JavaScript -->
-
+    <!-- Existing Site JavaScript -->
     <script src="{{ '/assets/js/blog.js' | relative_url }}"></script>
-
     <script src="{{ '/assets/js/common.js' | relative_url }}"></script>
-
     <script src="{{ '/assets/js/bubble_visual_hash.js' | relative_url }}"></script>
-
     <script src="{{ '/assets/js/semantic_scholar_citation_count.js' | relative_url }}"></script>
 
-</body>
 
+    <!-- Dark / Light Mode -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const toggle = document.getElementById("theme-toggle");
+
+            if (!toggle) return;
+
+            const icon = toggle.querySelector("i");
+            const html = document.documentElement;
+
+            function setTheme(theme) {
+
+                html.setAttribute("data-theme", theme);
+
+                if (theme === "dark") {
+                    icon.classList.remove("fa-moon");
+                    icon.classList.add("fa-sun");
+                } else {
+                    icon.classList.remove("fa-sun");
+                    icon.classList.add("fa-moon");
+                }
+
+                localStorage.setItem("theme", theme);
+            }
+
+            // Restore saved theme
+            const savedTheme = localStorage.getItem("theme") || "light";
+            setTheme(savedTheme);
+
+            // Toggle theme
+            toggle.addEventListener("click", function () {
+
+                const currentTheme = html.getAttribute("data-theme");
+
+                setTheme(currentTheme === "dark" ? "light" : "dark");
+
+            });
+
+        });
+    </script>
+
+</body>
 </html>
