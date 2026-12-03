@@ -3,10 +3,10 @@ layout: study_course
 title: Engineering AI Agents
 course_id: eng_ai_agents
 course_code: CS329Z
-category: Machine Learning
-institution: Georgia Tech OMSCS
-description: Study notes covering machine learning methods, trading strategies, decision trees, ensemble learning, and reinforcement learning.
-permalink: /courses/ml4t/
+category: Artificial Inteligence
+institution: Stanford Online
+description: Study notes and projects generated from this wonderful course
+permalink: /courses/eng_ai_agents/
 navbar_title: Study Notes
 
 --- 
@@ -14,7 +14,4 @@ navbar_title: Study Notes
 
 ## About This Course
 
-This section contains my study notes for Machine Learning for Trading.
-
-The chapters are organized by topic, with explanations, key concepts, mathematical foundations, and examples.
-
+I found this amazing course from online. Thanks Stanford Online team and the instructors. Here is the [Link](https://cs329z.stanford.edu/) if you are intetrested.
