@@ -1,0 +1,459 @@
+---
+layout: default
+---
+
+{% assign chapters = site.study_notes
+    | where: "course_id", page.course_id
+    | sort: "chapter_number" %}
+
+<div class="course-page">
+
+    <!-- Breadcrumb -->
+    <div class="course-breadcrumb">
+        <a href="{{ '/study_notes.html' | relative_url }}">
+            Study Notes
+        </a>
+        <span>/</span>
+        <span>{{ page.title }}</span>
+    </div>
+
+    <!-- Course Header -->
+    <header class="course-header">
+
+        {% if page.category %}
+            <div class="course-category">
+                {{ page.category }}
+            </div>
+        {% endif %}
+
+        <h1>{{ page.title }}</h1>
+
+        {% if page.description %}
+            <p>{{ page.description }}</p>
+        {% endif %}
+
+        <div class="course-meta">
+
+            {% if page.institution %}
+                <span>
+                    <i class="fas fa-university"></i>
+                    {{ page.institution }}
+                </span>
+            {% endif %}
+
+            {% if page.course_code %}
+                <span>
+                    <i class="fas fa-book"></i>
+                    {{ page.course_code }}
+                </span>
+            {% endif %}
+
+            <span>
+                <i class="fas fa-list-ol"></i>
+                {{ chapters.size }} Chapters
+            </span>
+
+        </div>
+
+    </header>
+
+
+    <!-- Chapter List -->
+    <section class="course-chapters">
+
+        <div class="chapter-section-header">
+            <h2>Course Chapters</h2>
+            <span>{{ chapters.size }} Chapters</span>
+        </div>
+
+        {% if chapters.size > 0 %}
+
+            <ol class="chapter-list">
+
+                {% for chapter in chapters %}
+
+                    <li class="chapter-item">
+
+                        <a href="{{ chapter.url | relative_url }}"
+                           class="chapter-link">
+
+                            <div class="chapter-number">
+                                {{ chapter.chapter_number | prepend: "00" | slice: -2, 2 }}
+                            </div>
+
+                            <div class="chapter-information">
+
+                                <h3>
+                                    {{ chapter.title }}
+                                </h3>
+
+                                {% if chapter.description %}
+                                    <p>{{ chapter.description }}</p>
+                                {% endif %}
+
+                                {% if chapter.reading_time %}
+                                    <span class="chapter-reading-time">
+                                        {{ chapter.reading_time }} min read
+                                    </span>
+                                {% endif %}
+
+                            </div>
+
+                            <div class="chapter-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+
+                        </a>
+
+                    </li>
+
+                {% endfor %}
+
+            </ol>
+
+        {% else %}
+
+            <p class="chapter-empty">
+                Chapters will be added soon.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- Course Description / Additional Content -->
+    {% if content != "" %}
+
+        <section class="course-additional-content">
+            {{ content }}
+        </section>
+
+    {% endif %}
+
+
+    <!-- Back -->
+    <div class="course-back">
+        <a href="{{ '/study_notes.html' | relative_url }}">
+            ← Back to All Courses
+        </a>
+    </div>
+
+</div>
+
+
+<style>
+
+/* =================================
+   Course Page
+================================= */
+
+.course-page {
+    max-width: 1000px;
+    margin: 25px auto 60px;
+}
+
+.course-breadcrumb {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    color: #999;
+    font-size: 0.9rem;
+    margin-bottom: 35px;
+}
+
+.course-breadcrumb a {
+    color: #0D6EFD;
+    text-decoration: none;
+}
+
+.course-header {
+    padding-bottom: 35px;
+    border-bottom: 1px solid #ddd;
+}
+
+.course-category {
+    color: #B026A8;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+}
+
+.course-header h1 {
+    font-size: 2.8rem;
+    font-weight: 500;
+    color: #222;
+    margin-bottom: 18px;
+}
+
+.course-header p {
+    font-size: 1.1rem;
+    color: #666;
+    line-height: 1.7;
+}
+
+.course-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    color: #999;
+    margin-top: 22px;
+    font-size: 0.95rem;
+}
+
+.course-meta i {
+    margin-right: 5px;
+}
+
+
+/* =================================
+   Chapter Section
+================================= */
+
+.course-chapters {
+    margin-top: 40px;
+}
+
+.chapter-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 10px;
+}
+
+.chapter-section-header h2 {
+    font-size: 1.65rem;
+    font-weight: 500;
+    color: #222;
+    margin: 0;
+}
+
+.chapter-section-header span {
+    color: #999;
+    font-size: 0.9rem;
+}
+
+.chapter-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: chapter;
+}
+
+.chapter-item {
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.chapter-link {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 15px;
+    text-decoration: none !important;
+    color: inherit !important;
+    transition: background 0.2s ease;
+}
+
+.chapter-link:hover {
+    background: #F5F8FC;
+}
+
+.chapter-number {
+    flex: 0 0 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #F0F3F8;
+    color: #555;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.chapter-information {
+    flex: 1;
+    min-width: 0;
+}
+
+.chapter-information h3 {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: #222;
+    margin: 0 0 6px;
+    transition: color 0.2s ease;
+}
+
+.chapter-link:hover .chapter-information h3 {
+    color: #0D6EFD;
+}
+
+.chapter-information p {
+    font-size: 0.92rem;
+    color: #777;
+    margin: 0 0 5px;
+    line-height: 1.5;
+}
+
+.chapter-reading-time {
+    color: #999;
+    font-size: 0.82rem;
+}
+
+.chapter-arrow {
+    color: #aaa;
+    padding-left: 10px;
+}
+
+.chapter-link:hover .chapter-arrow {
+    color: #0D6EFD;
+}
+
+.chapter-empty {
+    color: #888;
+    padding: 25px 0;
+}
+
+
+/* =================================
+   Additional Content
+================================= */
+
+.course-additional-content {
+    margin-top: 40px;
+    color: #444;
+    line-height: 1.8;
+}
+
+.course-additional-content h2,
+.course-additional-content h3 {
+    margin-top: 30px;
+    color: #222;
+}
+
+
+/* =================================
+   Back Link
+================================= */
+
+.course-back {
+    border-top: 1px solid #ddd;
+    padding-top: 22px;
+    margin-top: 45px;
+}
+
+.course-back a {
+    color: #0D6EFD;
+    text-decoration: none;
+}
+
+
+/* =================================
+   Dark Mode
+================================= */
+
+html[data-theme="dark"] .course-breadcrumb {
+    color: #AEBBCB;
+}
+
+html[data-theme="dark"] .course-breadcrumb a,
+html[data-theme="dark"] .course-back a {
+    color: #8AB4F8;
+}
+
+html[data-theme="dark"] .course-header {
+    border-color: #405064;
+}
+
+html[data-theme="dark"] .course-category {
+    color: #C58BCB;
+}
+
+html[data-theme="dark"] .course-header h1,
+html[data-theme="dark"] .chapter-section-header h2,
+html[data-theme="dark"] .chapter-information h3,
+html[data-theme="dark"] .course-additional-content h2,
+html[data-theme="dark"] .course-additional-content h3 {
+    color: #E1E7EF;
+}
+
+html[data-theme="dark"] .course-header p,
+html[data-theme="dark"] .course-additional-content {
+    color: #C2CCDA;
+}
+
+html[data-theme="dark"] .course-meta,
+html[data-theme="dark"] .chapter-section-header span {
+    color: #AEBBCB;
+}
+
+html[data-theme="dark"] .chapter-item {
+    border-color: #405064;
+}
+
+html[data-theme="dark"] .chapter-link:hover {
+    background: #2A3849;
+}
+
+html[data-theme="dark"] .chapter-number {
+    background: #35465A;
+    color: #E1E7EF;
+}
+
+html[data-theme="dark"] .chapter-information p,
+html[data-theme="dark"] .chapter-reading-time {
+    color: #AEBBCB;
+}
+
+html[data-theme="dark"] .chapter-link:hover .chapter-information h3,
+html[data-theme="dark"] .chapter-link:hover .chapter-arrow {
+    color: #8AB4F8;
+}
+
+html[data-theme="dark"] .course-back {
+    border-color: #405064;
+}
+
+
+/* =================================
+   Mobile
+================================= */
+
+@media (max-width: 600px) {
+
+    .course-page {
+        margin-top: 15px;
+    }
+
+    .course-header h1 {
+        font-size: 2.1rem;
+    }
+
+    .course-header p {
+        font-size: 1rem;
+    }
+
+    .chapter-link {
+        gap: 12px;
+        padding: 18px 5px;
+    }
+
+    .chapter-number {
+        flex-basis: 40px;
+        height: 40px;
+        font-size: 0.9rem;
+    }
+
+    .chapter-information h3 {
+        font-size: 1rem;
+    }
+
+    .chapter-arrow {
+        padding-left: 0;
+    }
+
+}
+
+</style>
