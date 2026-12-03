@@ -34,11 +34,11 @@ plugins:
 #   - vendor/ruby/
 
 # timezone: Asia/Shanghai
-
 collections:
-  - portfolio
-  - study_notes
-  - publications
-  - posts
-
+  portfolio:
+    output: true
+  study_notes:
+    output: true
+  publications:
+    output: true
   
