@@ -5,7 +5,7 @@ course_id: eng_ai_agents
 course_code: CS329Z
 category: Artificial Inteligence
 institution: Stanford Online
-description: 20 chapters covering the full spectrum from simple LLM pipelines to compound AI systems to autonomous agents. 
+description: 20 chapters covering the full spectrum from simple LLM pipelines to compound AI systems to autonomous agents
 permalink: /courses/eng_ai_agents/
 navbar_title: Study Notes
 
