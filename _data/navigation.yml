@@ -8,6 +8,6 @@ pages:
 - name: Blog
   url: /blog.html
 - name: Study Notes
-  url: /notes.html
+  url: /study_notes.html
 - name: Publications
   url: /publications.html
