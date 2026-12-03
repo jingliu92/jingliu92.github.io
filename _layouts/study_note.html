@@ -2,62 +2,130 @@
 layout: default
 ---
 
-<div class="study-note-detail">
+{% assign course = site.courses | where: "course_id", page.course_id | first %}
 
-    <article class="study-note-article">
+<div class="study-chapter-layout">
 
-        <!-- Article Header -->
-        <header class="study-note-detail-header">
+    <!-- Main Article -->
+    <div class="study-chapter-main">
 
-            <h1>{{ page.title }}</h1>
+        <article class="study-chapter-article">
 
-            {% if page.description %}
-                <p class="study-note-detail-description">
-                    {{ page.description }}
-                </p>
-            {% endif %}
-
-            <div class="study-note-detail-meta">
-
-                <span>
-                    <i class="fas fa-calendar-alt"></i>
-                    {{ page.date | date: "%B %d, %Y" }}
-                </span>
-
-                {% if page.reading_time %}
-                    <span>·</span>
-                    <span>{{ page.reading_time }} min read</span>
+            <!-- Breadcrumb -->
+            <div class="study-chapter-breadcrumb">
+                <a href="{{ '/study_notes.html' | relative_url }}">Study Notes</a>
+                <span>/</span>
+                {% if course %}
+                    <a href="{{ course.url | relative_url }}">{{ course.title }}</a>
                 {% endif %}
-
+                <span>/</span>
+                <span>Chapter {{ page.chapter_number }}</span>
             </div>
 
-            {% if page.tags %}
-                <div class="study-note-detail-tags">
+            <!-- Header -->
+            <header class="study-chapter-header">
 
-                    {% for tag in page.tags %}
-                        <span># {{ tag }}</span>
-                    {% endfor %}
+                <div class="study-chapter-label">
+                    {% if course %}
+                        {{ course.title }}
+                    {% endif %}
+                    · Chapter {{ page.chapter_number }}
+                </div>
 
+                <h1>{{ page.title }}</h1>
+
+                {% if page.description %}
+                    <p class="study-chapter-description">
+                        {{ page.description }}
+                    </p>
+                {% endif %}
+
+                <div class="study-chapter-meta">
+                    <span>
+                        <i class="fas fa-calendar-alt"></i>
+                        {{ page.date | date: "%B %d, %Y" }}
+                    </span>
+
+                    {% if page.reading_time %}
+                        <span>·</span>
+                        <span>{{ page.reading_time }} min read</span>
+                    {% endif %}
+                </div>
+
+            </header>
+
+            <!-- Article Content -->
+            <div class="blog-content study-chapter-content">
+                {{ content }}
+            </div>
+
+            <!-- Chapter Navigation -->
+            {% assign chapters = site.study_notes
+                | where: "course_id", page.course_id
+                | sort: "chapter_number" %}
+
+            {% assign current_number = page.chapter_number | plus: 0 %}
+            {% assign previous_number = current_number | minus: 1 %}
+            {% assign next_number = current_number | plus: 1 %}
+
+            {% assign previous_chapter = chapters
+                | where: "chapter_number", previous_number
+                | first %}
+
+            {% assign next_chapter = chapters
+                | where: "chapter_number", next_number
+                | first %}
+
+            <nav class="study-chapter-navigation">
+
+                {% if previous_chapter %}
+                    <a href="{{ previous_chapter.url | relative_url }}"
+                       class="chapter-previous">
+                        <span>← Previous Chapter</span>
+                        <strong>{{ previous_chapter.title }}</strong>
+                    </a>
+                {% else %}
+                    <span></span>
+                {% endif %}
+
+                {% if next_chapter %}
+                    <a href="{{ next_chapter.url | relative_url }}"
+                       class="chapter-next">
+                        <span>Next Chapter →</span>
+                        <strong>{{ next_chapter.title }}</strong>
+                    </a>
+                {% endif %}
+
+            </nav>
+
+            <!-- Back to Course -->
+            {% if course %}
+                <div class="study-chapter-back">
+                    <a href="{{ course.url | relative_url }}">
+                        ← Back to All Chapters
+                    </a>
                 </div>
             {% endif %}
 
-        </header>
+        </article>
+
+    </div>
 
 
-        <!-- Article Content -->
-        <div class="study-note-content">
-            {{ content }}
-        </div>
+    <!-- Table of Contents -->
+    <aside class="study-chapter-toc">
 
+        <nav id="blog-toc" class="blog-toc-nav">
 
-        <!-- Back to Study Notes -->
-        <div class="study-note-back">
-            <a href="{{ '/study_notes.html' | relative_url }}">
-                ← Back to Study Notes
-            </a>
-        </div>
+            <div class="blog-toc-title">
+                TABLE OF CONTENTS
+            </div>
 
-    </article>
+            <ul class="blog-toc-list"></ul>
+
+        </nav>
+
+    </aside>
 
 </div>
 
@@ -65,111 +133,251 @@ layout: default
 <style>
 
 /* =================================
-   Study Note Detail
+   Layout
 ================================= */
 
-.study-note-detail {
-    max-width: 950px;
-    margin: 30px auto 60px;
+.study-chapter-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 35px;
+    align-items: start;
+    width: 100%;
+    max-width: 1450px;
+    margin: 20px auto 50px;
 }
 
-.study-note-article {
+.study-chapter-main {
+    min-width: 0;
+}
+
+.study-chapter-article {
     background: #FFFFFF;
-    padding: 45px 50px;
+    padding: 40px;
     border-radius: 8px;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
 }
 
-.study-note-detail-header {
-    margin-bottom: 35px;
+
+/* =================================
+   Breadcrumb
+================================= */
+
+.study-chapter-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    align-items: center;
+    color: #999;
+    font-size: 0.85rem;
+    margin-bottom: 30px;
+}
+
+.study-chapter-breadcrumb a {
+    color: #0D6EFD;
+    text-decoration: none;
+}
+
+
+/* =================================
+   Header
+================================= */
+
+.study-chapter-header {
     padding-bottom: 25px;
+    margin-bottom: 30px;
     border-bottom: 1px solid #E5E5E5;
 }
 
-.study-note-detail-header h1 {
-    font-size: 2.8rem;
+.study-chapter-label {
+    color: #B026A8;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+}
+
+.study-chapter-header h1 {
+    font-size: 2.6rem;
     font-weight: 500;
+    line-height: 1.3;
     color: #222;
     margin-bottom: 15px;
 }
 
-.study-note-detail-description {
+.study-chapter-description {
+    font-size: 1.05rem;
     color: #666;
-    font-size: 1.1rem;
     line-height: 1.7;
 }
 
-.study-note-detail-meta {
+.study-chapter-meta {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
+    margin-top: 18px;
     color: #999;
-    margin-top: 18px;
+    font-size: 0.9rem;
 }
 
-.study-note-detail-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 18px;
-}
 
-.study-note-detail-tags span {
-    color: #B026A8;
-    font-size: 0.95rem;
-}
+/* =================================
+   Article Content
+================================= */
 
-.study-note-content {
+.study-chapter-content {
     color: #333;
-    font-size: 1.05rem;
+    font-size: 1rem;
     line-height: 1.8;
 }
 
-.study-note-content h1,
-.study-note-content h2,
-.study-note-content h3,
-.study-note-content h4 {
+.study-chapter-content h1,
+.study-chapter-content h2,
+.study-chapter-content h3,
+.study-chapter-content h4 {
     color: #222;
     margin-top: 35px;
     margin-bottom: 15px;
 }
 
-.study-note-content a {
+.study-chapter-content h2 {
+    padding-bottom: 8px;
+    border-bottom: 1px solid #E5E5E5;
+}
+
+.study-chapter-content a {
     color: #0D6EFD;
 }
 
-.study-note-content img {
+.study-chapter-content img {
     max-width: 100%;
     height: auto;
     display: block;
     margin: 20px auto;
 }
 
-.study-note-content pre {
+.study-chapter-content pre {
     overflow-x: auto;
     padding: 15px;
     border-radius: 5px;
 }
 
-.study-note-content blockquote {
+.study-chapter-content blockquote {
     border-left: 4px solid #0D6EFD;
     padding-left: 18px;
     color: #666;
 }
 
-.study-note-back {
-    margin-top: 45px;
-    padding-top: 20px;
+.study-chapter-content table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+}
+
+.study-chapter-content th,
+.study-chapter-content td {
+    padding: 9px 12px;
+    border: 1px solid #ddd;
+}
+
+
+/* =================================
+   Table of Contents
+================================= */
+
+.study-chapter-toc {
+    position: sticky;
+    top: 100px;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    padding: 10px 0 10px 18px;
+    border-left: 2px solid #E5E5E5;
+}
+
+.blog-toc-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #777;
+    margin-bottom: 18px;
+}
+
+.blog-toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.blog-toc-list li {
+    margin-bottom: 12px;
+}
+
+.blog-toc-list a {
+    display: block;
+    color: #888;
+    text-decoration: none;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    transition: color 0.2s ease;
+}
+
+.blog-toc-list a:hover,
+.blog-toc-list a.toc-active {
+    color: #0D6EFD !important;
+    font-weight: 600;
+}
+
+/* Indentation for nested headings */
+.blog-toc-list a.toc-h2 {
+    padding-left: 15px;
+}
+
+.blog-toc-list a.toc-h3 {
+    padding-left: 30px;
+}
+
+
+/* =================================
+   Chapter Navigation
+================================= */
+
+.study-chapter-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 50px;
+    padding-top: 25px;
     border-top: 1px solid #E5E5E5;
 }
 
-.study-note-back a {
-    color: #0D6EFD;
+.study-chapter-navigation a {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 48%;
     text-decoration: none;
 }
 
-.study-note-back a:hover {
-    text-decoration: underline;
+.study-chapter-navigation a span {
+    color: #888;
+    font-size: 0.85rem;
+}
+
+.study-chapter-navigation a strong {
+    color: #0D6EFD;
+    font-weight: 500;
+}
+
+.chapter-next {
+    text-align: right;
+    margin-left: auto;
+}
+
+.study-chapter-back {
+    margin-top: 25px;
+}
+
+.study-chapter-back a {
+    color: #0D6EFD;
+    text-decoration: none;
 }
 
 
@@ -177,68 +385,130 @@ layout: default
    Dark Mode
 ================================= */
 
-html[data-theme="dark"] .study-note-article {
+html[data-theme="dark"] .study-chapter-article {
     background: #2A3849;
 }
 
-html[data-theme="dark"] .study-note-detail-header {
+html[data-theme="dark"] .study-chapter-header,
+html[data-theme="dark"] .study-chapter-content h2,
+html[data-theme="dark"] .study-chapter-navigation {
     border-color: #405064;
 }
 
-html[data-theme="dark"] .study-note-detail-header h1,
-html[data-theme="dark"] .study-note-content h1,
-html[data-theme="dark"] .study-note-content h2,
-html[data-theme="dark"] .study-note-content h3,
-html[data-theme="dark"] .study-note-content h4 {
+html[data-theme="dark"] .study-chapter-header h1,
+html[data-theme="dark"] .study-chapter-content h1,
+html[data-theme="dark"] .study-chapter-content h2,
+html[data-theme="dark"] .study-chapter-content h3,
+html[data-theme="dark"] .study-chapter-content h4 {
     color: #E1E7EF;
 }
 
-html[data-theme="dark"] .study-note-detail-description,
-html[data-theme="dark"] .study-note-content {
+html[data-theme="dark"] .study-chapter-content {
     color: #E1E7EF;
 }
 
-html[data-theme="dark"] .study-note-detail-meta {
+html[data-theme="dark"] .study-chapter-description,
+html[data-theme="dark"] .study-chapter-meta {
     color: #AEBBCB;
 }
 
-html[data-theme="dark"] .study-note-detail-tags span {
+html[data-theme="dark"] .study-chapter-label {
     color: #C58BCB;
 }
 
-html[data-theme="dark"] .study-note-content a,
-html[data-theme="dark"] .study-note-back a {
+html[data-theme="dark"] .study-chapter-breadcrumb {
+    color: #AEBBCB;
+}
+
+html[data-theme="dark"] .study-chapter-breadcrumb a,
+html[data-theme="dark"] .study-chapter-content a,
+html[data-theme="dark"] .study-chapter-back a {
     color: #8AB4F8;
 }
 
-html[data-theme="dark"] .study-note-content blockquote {
+html[data-theme="dark"] .study-chapter-content blockquote {
     color: #AEBBCB;
     border-color: #8AB4F8;
 }
 
-html[data-theme="dark"] .study-note-back {
+html[data-theme="dark"] .study-chapter-content th,
+html[data-theme="dark"] .study-chapter-content td {
     border-color: #405064;
+}
+
+html[data-theme="dark"] .study-chapter-toc {
+    border-color: #405064;
+}
+
+html[data-theme="dark"] .blog-toc-title {
+    color: #E1E7EF;
+}
+
+html[data-theme="dark"] .blog-toc-list a {
+    color: #AEBBCB;
+}
+
+html[data-theme="dark"] .blog-toc-list a:hover,
+html[data-theme="dark"] .blog-toc-list a.toc-active {
+    color: #8AB4F8 !important;
+}
+
+html[data-theme="dark"] .study-chapter-navigation a span {
+    color: #AEBBCB;
+}
+
+html[data-theme="dark"] .study-chapter-navigation a strong {
+    color: #8AB4F8;
 }
 
 
 /* =================================
-   Mobile
+   Responsive
 ================================= */
+
+@media (max-width: 991px) {
+
+    .study-chapter-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .study-chapter-toc {
+        position: static;
+        max-height: none;
+        grid-row: 1;
+        border-left: none;
+        border-bottom: 1px solid #E5E5E5;
+        padding: 0 0 15px;
+    }
+
+    .study-chapter-main {
+        grid-row: 2;
+    }
+
+}
 
 @media (max-width: 600px) {
 
-    .study-note-article {
-        padding: 25px 20px;
+    .study-chapter-article {
+        padding: 22px 18px;
     }
 
-    .study-note-detail-header h1 {
-        font-size: 2.1rem;
+    .study-chapter-header h1 {
+        font-size: 2rem;
     }
 
-    .study-note-content {
-        font-size: 1rem;
+    .study-chapter-navigation {
+        gap: 10px;
+    }
+
+    .study-chapter-navigation a {
+        font-size: 0.9rem;
     }
 
 }
 
 </style>
+
+
+<!-- Generate and highlight Table of Contents -->
+<script src="{{ '/assets/js/blog.js' | relative_url }}"></script>
