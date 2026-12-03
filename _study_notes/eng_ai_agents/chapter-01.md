@@ -14,7 +14,7 @@ tags:
 
 # Overview
 
-Why Engineering AI agents? [Engineering AI Agents: Bridging LLM Intelligence and Systems Engineering]({{ '/2026/12/01/1/' | relative_url }}).
+Why Engineering AI agents? See my post on [Engineering AI Agents: Bridging LLM Intelligence and Systems Engineering]({{ '/blog/engineering-ai-agents/' | relative_url }})
 
 Learning Objective: Get familiar with an agent loop on top of LLMs, key components of agents, and problems about agent training and eval 
 
