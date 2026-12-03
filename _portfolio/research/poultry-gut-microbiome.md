@@ -1,5 +1,5 @@
 ---
-layout: blog_post
+layout: portfolio_project
 title: Poultry Gut Microbiome
 date: 2026-12-01
 category: research
