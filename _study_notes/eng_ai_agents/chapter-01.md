@@ -14,9 +14,12 @@ tags:
 
 # Overview
 
-This chapter introduces machine learning.
+● LLM people know how models are trained, prompted, aligned, and evaluated
+● Systems people know how to build reliable software: tools, APIs, environments, infrastructure…
+Expectation:
+● Lectures on foundations + hands-on building/evaluating of agents
 
-# What is Machine Learning?
+# 1. History of agent?
 
 Machine learning focuses on developing algorithms that learn patterns from data.
 
