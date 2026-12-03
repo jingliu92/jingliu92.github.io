@@ -14,7 +14,7 @@ tags:
 
 # Overview
 
-Why Engineering AI agents? [Link](
+Why Engineering AI agents? [See my blog post on]({{ '/blog/understanding-q-learning/' | relative_url }}) 
 
 Learning Objective: Get familiar with an agent loop on top of LLMs, key components of agents, and problems about agent training and eval 
 
