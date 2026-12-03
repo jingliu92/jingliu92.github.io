@@ -14,4 +14,4 @@ navbar_title: Study Notes
 
 ## About This Course
 
-I found this amazing course from online. Thanks Stanford Online team and the instructors. Here is the [Link](https://cs329z.stanford.edu/) if you are intetrested.
+I found this amazing course from online. Thanks Stanford Online team and the instructors. Here is the course [link](https://cs329z.stanford.edu/) if you are interested.
