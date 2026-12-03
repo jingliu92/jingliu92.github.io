@@ -20,7 +20,8 @@ Learning Objective: Get familiar with an agent loop on top of LLMs, key componen
 
 # 1. History of agent
 
-Machine learning focuses on developing algorithms that learn patterns from data.
+<img width="2172" height="724" alt="image" src="https://github.com/user-attachments/assets/6b8a674a-b136-42a4-aaf0-e35b8777307d" />
+
 
 # Types of Machine Learning
 
