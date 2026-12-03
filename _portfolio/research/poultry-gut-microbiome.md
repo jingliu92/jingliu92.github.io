@@ -4,7 +4,7 @@ title: Gut Health
 date: 2026-12-01
 category: research
 #description: "Investigating gut microbial communities and their associations with poultry health and performance."
-image: /assets/images/portfolio/poultry-gut-microbiome.png
+image: /assets/images/portfolio/project1.png
 permalink: /portfolio/poultry-gut-microbiome/
 tags:
   - NGS
