@@ -44,9 +44,8 @@ container_class: container-xl
 
                         <div class="col-md-6 col-lg-4 portfolio-grid-item">
 
-                            <a href="{% if item.external_url %}{{ item.external_url }}{% else %}{{ item.url | relative_url }}{% endif %}"
-                               class="portfolio-card-link"
-                               {% if item.external_url %}target="_blank" rel="noopener noreferrer"{% endif %}>
+                            <a href="{{ item.url | relative_url }}"
+                                class="portfolio-card-link">
 
                                 <div class="portfolio-card">
 
