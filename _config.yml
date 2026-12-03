@@ -36,8 +36,8 @@ plugins:
 # timezone: Asia/Shanghai
 
 collections:
-  - publications
-  - news
-  - showcase
-  - posts
   - portfolio
+  - study_notes
+  - publications
+  - posts
+  
