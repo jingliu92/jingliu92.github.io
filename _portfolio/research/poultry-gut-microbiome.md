@@ -1,27 +1,45 @@
 ---
-layout: default
+layout: blog_post
 title: Poultry Gut Microbiome
 date: 2026-12-01
 category: research
 description: "Investigating gut microbial communities and their associations with poultry health and performance."
 image: /assets/images/portfolio/poultry-gut-microbiome.png
 permalink: /portfolio/poultry-gut-microbiome/
+tags:
+  - NGS
+  - Microbiome
 ---
 
-# Poultry Gut Microbiome
+# Overview
 
-## Overview
+This project investigates the poultry gut microbiome
+and its associations with host health and performance.
 
-在这里编写项目介绍。
+## Research Objectives
 
-## Objectives
+- Characterize gut microbial communities.
+- Identify microbiome signatures associated with growth performance.
+- Investigate microbial contributions to poultry health.
 
-在这里介绍研究目标。
+## Methodology
 
-## Methods
+### 16S rRNA Gene Sequencing
 
-在这里介绍研究方法。
+Describe the sequencing methods and bioinformatics workflow.
+
+### Metagenomic Analysis
+
+Describe the metagenomic analysis.
 
 ## Results
 
-在这里展示研究结果和图片。
+Add your research findings here.
+
+## Publications
+
+Add relevant publications and links here.
+
+## References
+
+Add references here.
