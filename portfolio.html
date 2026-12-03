@@ -35,12 +35,12 @@ container_class: container-xl
                     <span>{{ category }}</span>
                 </div>
 
-                <!-- Project Cards -->
-                <div class="row portfolio-grid">
+                <!-- Project Grid -->
+                <div class="portfolio-grid">
 
                     {% for item in projects %}
 
-                        <div class="col-md-6 col-lg-4 portfolio-grid-item">
+                        <div class="portfolio-grid-item">
 
                             <a href="{{ item.url | relative_url }}"
                                class="portfolio-card-link">
@@ -146,14 +146,27 @@ container_class: container-xl
 ================================= */
 
 .portfolio-grid {
-    margin-left: -15px;
-    margin-right: -15px;
+    display: grid;
+
+    /* Three columns on desktop */
+    grid-template-columns: repeat(3, 300px);
+
+    gap: 28px;
+
+    justify-content: start;
+    align-items: stretch;
+
+    width: 100%;
+    margin: 0;
+    padding: 0;
 }
 
 .portfolio-grid-item {
-    display: flex;
-    justify-content: flex-start;
-    margin-bottom: 28px;
+    width: 300px;
+    max-width: 300px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
 }
 
 
@@ -163,9 +176,10 @@ container_class: container-xl
 
 .portfolio-card-link {
     display: block;
-    width: 100%;
-    max-width: 360px;
+    width: 300px;
+    max-width: 100%;
     height: 100%;
+
     text-decoration: none !important;
     color: inherit !important;
 }
@@ -174,8 +188,8 @@ container_class: container-xl
     display: flex;
     flex-direction: column;
 
-    width: 100%;
-    max-width: 360px;
+    width: 300px;
+    max-width: 100%;
     height: 100%;
 
     overflow: hidden;
@@ -343,7 +357,20 @@ html[data-theme="dark"] .portfolio-card-link:hover .portfolio-card-title {
 
 
 /* =================================
-   Responsive Design
+   Tablet: Two Columns
+================================= */
+
+@media (max-width: 1050px) and (min-width: 768px) {
+
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 300px);
+    }
+
+}
+
+
+/* =================================
+   Mobile: One Column
 ================================= */
 
 @media (max-width: 767px) {
@@ -364,13 +391,17 @@ html[data-theme="dark"] .portfolio-card-link:hover .portfolio-card-title {
         font-size: 1.3rem;
     }
 
-    .portfolio-grid-item {
+    .portfolio-grid {
+        grid-template-columns: minmax(0, 300px);
         justify-content: center;
+        gap: 24px;
     }
 
+    .portfolio-grid-item,
     .portfolio-card-link,
     .portfolio-card {
-        max-width: 320px;
+        width: 100%;
+        max-width: 300px;
     }
 
     .portfolio-image-wrapper {
