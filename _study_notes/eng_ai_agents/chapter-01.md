@@ -14,9 +14,11 @@ tags:
 
 # Overview
 
+Why Engineering AI agents? [Link](
+
 Learning Objective: Get familiar with an agent loop on top of LLMs, key components of agents, and problems about agent training and eval 
 
-# 1. History of agent?
+# 1. History of agent
 
 Machine learning focuses on developing algorithms that learn patterns from data.
 
