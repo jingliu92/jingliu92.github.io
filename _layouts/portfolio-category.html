@@ -1,0 +1,318 @@
+---
+layout: default
+---
+
+<div class="portfolio-category-page">
+
+    <!-- Back to Portfolio -->
+    <div class="category-back-link">
+        <a href="{{ '/portfolio.html' | relative_url }}">
+            ← Back to Portfolio
+        </a>
+    </div>
+
+    <!-- Page Header -->
+    <div class="category-page-header">
+        <h1>{{ page.title }}</h1>
+
+        {% if page.description %}
+            <p>{{ page.description }}</p>
+        {% endif %}
+    </div>
+
+    <!-- Get Projects in This Category -->
+    {% assign projects = site.portfolio | where: "category", page.category | sort: "date" | reverse %}
+
+    <!-- Project Grid -->
+    <div class="category-project-grid">
+
+        {% for item in projects %}
+
+            <div class="category-grid-item">
+
+                <a href="{{ item.url | relative_url }}"
+                   class="category-card-link">
+
+                    <article class="category-card">
+
+                        {% if item.image %}
+                            <div class="category-image-wrapper">
+                                <img
+                                    src="{{ item.image | relative_url }}"
+                                    alt="{{ item.title }}"
+                                    loading="lazy">
+                            </div>
+                        {% endif %}
+
+                        <div class="category-card-body">
+
+                            <h2>{{ item.title }}</h2>
+
+                            {% if item.description %}
+                                <p>{{ item.description }}</p>
+                            {% endif %}
+
+                        </div>
+
+                    </article>
+
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% if projects.size == 0 %}
+        <p class="category-empty-message">
+            Projects will be added soon.
+        </p>
+    {% endif %}
+
+</div>
+
+
+<style>
+
+/* =================================
+   Back to Portfolio
+================================= */
+
+.category-back-link {
+    margin-bottom: 25px;
+}
+
+.category-back-link a {
+    color: #0D6EFD;
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.category-back-link a:hover {
+    text-decoration: underline;
+}
+
+
+/* =================================
+   Page Header
+================================= */
+
+.category-page-header {
+    margin-bottom: 45px;
+}
+
+.category-page-header h1 {
+    font-size: 2.5rem;
+    font-weight: 500;
+    color: #0D6EFD;
+    margin-bottom: 12px;
+}
+
+.category-page-header p {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: #555;
+    line-height: 1.6;
+}
+
+
+/* =================================
+   Project Grid
+================================= */
+
+.category-project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    align-items: stretch;
+}
+
+.category-grid-item {
+    min-width: 0;
+}
+
+
+/* =================================
+   Project Card
+================================= */
+
+.category-card-link {
+    display: block;
+    height: 100%;
+    text-decoration: none !important;
+    color: inherit !important;
+}
+
+.category-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+
+    overflow: hidden;
+    border-radius: 9px;
+
+    background: #FFFFFF;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.category-card-link:hover .category-card {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.14);
+}
+
+
+/* =================================
+   Project Image
+================================= */
+
+.category-image-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+
+    padding: 8px;
+    box-sizing: border-box;
+
+    background: #FFFFFF;
+}
+
+.category-image-wrapper img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    background: #FFFFFF;
+}
+
+
+/* =================================
+   Project Text
+================================= */
+
+.category-card-body {
+    flex-grow: 1;
+    padding: 18px 15px;
+
+    text-align: center;
+    background: #F2F2F2;
+}
+
+.category-card-body h2 {
+    font-size: 1.3rem;
+    font-weight: 400;
+    line-height: 1.4;
+
+    margin: 0;
+    color: #222222;
+
+    transition: color 0.2s ease;
+}
+
+.category-card-body p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+
+    color: #666666;
+    margin: 8px 0 0;
+}
+
+.category-card-link:hover .category-card-body h2 {
+    color: #0D6EFD !important;
+}
+
+
+/* =================================
+   Empty Message
+================================= */
+
+.category-empty-message {
+    color: #888888;
+    font-size: 1rem;
+    margin-top: 30px;
+}
+
+
+/* =================================
+   Dark Mode
+================================= */
+
+html[data-theme="dark"] .category-page-header p {
+    color: #AEBBCB;
+}
+
+html[data-theme="dark"] .category-card {
+    background: #2A3849;
+}
+
+html[data-theme="dark"] .category-image-wrapper,
+html[data-theme="dark"] .category-image-wrapper img {
+    background: #FFFFFF;
+}
+
+html[data-theme="dark"] .category-card-body {
+    background: #35465A;
+}
+
+html[data-theme="dark"] .category-card-body h2 {
+    color: #E1E7EF;
+}
+
+html[data-theme="dark"] .category-card-body p {
+    color: #AEBBCB;
+}
+
+html[data-theme="dark"] .category-empty-message {
+    color: #AEBBCB;
+}
+
+
+/* =================================
+   Tablet
+================================= */
+
+@media (max-width: 991px) {
+
+    .category-project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =================================
+   Mobile
+================================= */
+
+@media (max-width: 600px) {
+
+    .category-page-header h1 {
+        font-size: 2.1rem;
+    }
+
+    .category-page-header p {
+        font-size: 1rem;
+    }
+
+    .category-project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-image-wrapper {
+        height: 190px;
+    }
+
+}
+
+</style>
