@@ -9,11 +9,11 @@ container_class: container-xl
 
     <!-- Page Header -->
     <div class="portfolio-header">
-        <h1>Projects</h1>
+        <h1 class="portfolio-main-title">Projects</h1>
         <p>A growing collection of research projects, bioinformatics tools, and computational applications.</p>
     </div>
 
-    {% assign categories = "Research Projects,Bioinformatics & Software,AI & Machine Learning" | split: "," %}
+    {% assign categories = "Research,Bioinformatics & Software,AI/ML" | split: "," %}
     {% assign category_ids = "research,bioinformatics,ai-ml" | split: "," %}
 
     {% for category in categories %}
@@ -98,29 +98,26 @@ container_class: container-xl
 /* =================================
    Portfolio Page
 ================================= */
-
-.portfolio-page {
-    padding-top: 10px;
-}
-
+    
 .portfolio-header {
-    margin-bottom: 90px;
+    text-align: center;
+    margin-bottom: 75px;
 }
 
 .portfolio-header h1 {
-    font-size: 3.5rem;
-    font-weight: 400;
+    font-size: 2.5rem;
+    font-weight: 500;
+    color: #2878B5;
     margin-bottom: 12px;
 }
 
 .portfolio-header p {
-    font-size: 1.25rem;
+    font-size: 1.1rem;
     font-weight: 300;
     margin-bottom: 0;
     color: #555;
     line-height: 1.6;
 }
-
 
 /* =================================
    Category Section
@@ -140,7 +137,7 @@ container_class: container-xl
 }
 
 .portfolio-category-header span {
-    font-size: 2rem;
+    font-size: 1.5rem;
     font-weight: 300;
     color: #b5b5b5;
 }
