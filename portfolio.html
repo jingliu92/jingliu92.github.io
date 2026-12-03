@@ -9,83 +9,133 @@ container_class: container-xl
 
     <!-- Page Header -->
     <div class="portfolio-header">
-        <h1 class="portfolio-main-title">Projects</h1>
+        <h1>Projects</h1>
         <p>A growing collection of research projects, bioinformatics tools, and computational applications.</p>
     </div>
 
     {% assign categories = "Research,Bioinformatics & Software,AI/ML" | split: "," %}
     {% assign category_ids = "research,bioinformatics,ai-ml" | split: "," %}
 
-    {% for category in categories %}
+    <!-- Three Category Columns -->
+    <div class="portfolio-category-grid">
 
-        {% assign category_id = category_ids[forloop.index0] %}
+        {% for category in categories %}
 
-        {% if site.portfolio %}
-            {% assign projects = site.portfolio | where: "category", category_id | sort: "date" | reverse %}
-        {% else %}
-            {% assign projects = "" | split: "," %}
-        {% endif %}
+            {% assign category_id = category_ids[forloop.index0] %}
 
-        {% if projects.size > 0 %}
+            {% if site.portfolio %}
+                {% assign projects = site.portfolio | where: "category", category_id | sort: "date" | reverse %}
+            {% else %}
+                {% assign projects = "" | split: "," %}
+            {% endif %}
 
-            <section class="portfolio-section">
+            <section class="portfolio-category-column">
 
-                <!-- Category Header -->
+                <!-- Category Heading -->
                 <div class="portfolio-category-header">
-                    <span>{{ category }}</span>
+                    <h2>{{ category }}</h2>
+                    <span>{{ projects.size }} projects</span>
                 </div>
 
-                <!-- Project Grid -->
-                <div class="portfolio-grid">
+                <!-- First Three Projects -->
+                <div class="portfolio-project-list">
 
-                    {% for item in projects %}
+                    {% for item in projects limit:3 %}
 
-                        <div class="portfolio-grid-item">
+                        <a href="{{ item.url | relative_url }}"
+                           class="portfolio-card-link">
 
-                            <a href="{{ item.url | relative_url }}"
-                               class="portfolio-card-link">
+                            <article class="portfolio-card">
 
-                                <div class="portfolio-card">
-
-                                    {% if item.image %}
-                                        <div class="portfolio-image-wrapper">
-                                            <img
-                                                src="{{ item.image | relative_url }}"
-                                                alt="{{ item.title }}"
-                                                class="portfolio-image"
-                                                loading="lazy">
-                                        </div>
-                                    {% endif %}
-
-                                    <div class="portfolio-card-body">
-
-                                        <h2 class="portfolio-card-title">
-                                            {{ item.title }}
-                                        </h2>
-
-                                        {% if item.description %}
-                                            <p class="portfolio-card-description">
-                                                {{ item.description }}
-                                            </p>
-                                        {% endif %}
-
+                                {% if item.image %}
+                                    <div class="portfolio-image-wrapper">
+                                        <img
+                                            src="{{ item.image | relative_url }}"
+                                            alt="{{ item.title }}"
+                                            class="portfolio-image"
+                                            loading="lazy">
                                     </div>
+                                {% endif %}
 
+                                <div class="portfolio-card-body">
+                                    <h3 class="portfolio-card-title">
+                                        {{ item.title }}
+                                    </h3>
+
+                                    {% if item.description %}
+                                        <p class="portfolio-card-description">
+                                            {{ item.description }}
+                                        </p>
+                                    {% endif %}
                                 </div>
 
-                            </a>
+                            </article>
 
-                        </div>
+                        </a>
 
                     {% endfor %}
 
                 </div>
 
+                <!-- Remaining Projects: Collapsed -->
+                {% if projects.size > 3 %}
+
+                    {% assign remaining_count = projects.size | minus: 3 %}
+
+                    <details class="portfolio-more">
+
+                        <summary>
+                            Show all {{ remaining_count }} more projects
+                        </summary>
+
+                        <div class="portfolio-project-list portfolio-extra-list">
+
+                            {% for item in projects offset:3 %}
+
+                                <a href="{{ item.url | relative_url }}"
+                                   class="portfolio-card-link">
+
+                                    <article class="portfolio-card">
+
+                                        {% if item.image %}
+                                            <div class="portfolio-image-wrapper">
+                                                <img
+                                                    src="{{ item.image | relative_url }}"
+                                                    alt="{{ item.title }}"
+                                                    class="portfolio-image"
+                                                    loading="lazy">
+                                            </div>
+                                        {% endif %}
+
+                                        <div class="portfolio-card-body">
+                                            <h3 class="portfolio-card-title">
+                                                {{ item.title }}
+                                            </h3>
+
+                                            {% if item.description %}
+                                                <p class="portfolio-card-description">
+                                                    {{ item.description }}
+                                                </p>
+                                            {% endif %}
+                                        </div>
+
+                                    </article>
+
+                                </a>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </details>
+
+                {% endif %}
+
             </section>
 
-        {% endif %}
+        {% endfor %}
 
-    {% endfor %}
+    </div>
 
 </div>
 
@@ -93,12 +143,12 @@ container_class: container-xl
 <style>
 
 /* =================================
-   Portfolio Page Header
+   Page Header
 ================================= */
 
 .portfolio-header {
     text-align: center;
-    margin-bottom: 75px;
+    margin-bottom: 65px;
 }
 
 .portfolio-header h1 {
@@ -111,62 +161,66 @@ container_class: container-xl
 .portfolio-header p {
     font-size: 1.1rem;
     font-weight: 300;
-    margin-bottom: 0;
     color: #555;
     line-height: 1.6;
 }
 
 
 /* =================================
-   Category Section
+   Three Category Columns
 ================================= */
 
-.portfolio-section {
-    margin-bottom: 65px;
+.portfolio-category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+    width: 100%;
 }
 
-.portfolio-category-header {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    border-bottom: 1px solid #e5e5e5;
-    padding-bottom: 12px;
-    margin-bottom: 26px;
-}
-
-.portfolio-category-header span {
-    font-size: 1.5rem;
-    font-weight: 300;
-    color: #b5b5b5;
+.portfolio-category-column {
+    min-width: 0;
 }
 
 
 /* =================================
-   Project Grid
+   Category Heading
 ================================= */
 
-.portfolio-grid {
-    display: grid;
+.portfolio-category-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
 
-    /* Three columns on desktop */
-    grid-template-columns: repeat(3, 300px);
+    padding-bottom: 14px;
+    margin-bottom: 20px;
 
-    gap: 28px;
-
-    justify-content: start;
-    align-items: stretch;
-
-    width: 100%;
-    margin: 0;
-    padding: 0;
+    border-bottom: 1px solid #e5e5e5;
 }
 
-.portfolio-grid-item {
-    width: 300px;
-    max-width: 300px;
-    min-width: 0;
+.portfolio-category-header h2 {
+    font-size: 1.35rem;
+    font-weight: 500;
+    line-height: 1.35;
     margin: 0;
-    padding: 0;
+    color: #333;
+}
+
+.portfolio-category-header span {
+    font-size: 0.85rem;
+    color: #999;
+}
+
+
+/* =================================
+   Project List
+================================= */
+
+.portfolio-project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
 
@@ -176,10 +230,7 @@ container_class: container-xl
 
 .portfolio-card-link {
     display: block;
-    width: 300px;
-    max-width: 100%;
-    height: 100%;
-
+    width: 100%;
     text-decoration: none !important;
     color: inherit !important;
 }
@@ -187,130 +238,128 @@ container_class: container-xl
 .portfolio-card {
     display: flex;
     flex-direction: column;
-
-    width: 300px;
-    max-width: 100%;
-    height: 100%;
-
+    width: 100%;
     overflow: hidden;
     box-sizing: border-box;
 
-    border: none;
-    border-radius: 10px;
-
+    border-radius: 9px;
     background: #FFFFFF;
-
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
 
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .portfolio-card-link:hover .portfolio-card {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.14);
 }
 
 
 /* =================================
-   Project Image Area
+   Project Image
 ================================= */
 
 .portfolio-image-wrapper {
-    position: relative;
-
     display: flex;
     align-items: center;
     justify-content: center;
 
     width: 100%;
-    height: 200px;
-    min-height: 200px;
-    max-height: 200px;
-
+    height: 155px;
     overflow: hidden;
-    box-sizing: border-box;
-
-    background-color: #FFFFFF;
 
     padding: 8px;
-    margin: 0;
-}
-
-.portfolio-image-wrapper img,
-.portfolio-card img.portfolio-image {
-    display: block;
-
-    width: 100% !important;
-    max-width: 100% !important;
-
-    height: 100% !important;
-    max-height: 100% !important;
-
-    object-fit: contain !important;
-    object-position: center center !important;
-
-    padding: 0;
-    margin: 0;
-
-    border: none;
     box-sizing: border-box;
 
-    background-color: #FFFFFF;
+    background: #FFFFFF;
+}
+
+.portfolio-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    background: #FFFFFF;
 }
 
 
 /* =================================
-   Project Title Area
+   Project Title and Description
 ================================= */
 
 .portfolio-card-body {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    width: 100%;
-    box-sizing: border-box;
-
-    padding: 16px 12px;
-    min-height: unset;
-
+    padding: 13px 12px;
     text-align: center;
-
-    background-color: #F2F2F2;
+    background: #F2F2F2;
 }
 
 .portfolio-card-title {
-    font-size: 1.5rem;
+    font-size: 1.15rem;
     font-weight: 400;
-    line-height: 1.3;
-
+    line-height: 1.35;
     margin: 0;
-    padding: 0;
-
-    color: #222222;
-    text-align: center;
-
+    color: #222;
     transition: color 0.2s ease;
 }
 
 .portfolio-card-description {
-    font-size: 1rem;
-    line-height: 1.6;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: #666;
+    margin: 7px 0 0;
+}
 
-    color: #555555;
-
-    margin: 8px 0 0;
-    text-align: center;
+.portfolio-card-link:hover .portfolio-card-title {
+    color: #0D6EFD !important;
 }
 
 
 /* =================================
-   Hover Effect
+   Expand / Collapse
 ================================= */
 
-.portfolio-card-link:hover .portfolio-card-title {
-    color: #0D6EFD !important;
+.portfolio-more {
+    margin-top: 18px;
+}
+
+.portfolio-more summary {
+    cursor: pointer;
+    list-style: none;
+
+    padding: 11px 12px;
+    border: 1px solid #e5e5e5;
+    border-radius: 7px;
+
+    color: #0D6EFD;
+    font-size: 0.9rem;
+    text-align: center;
+
+    transition: background 0.2s ease;
+}
+
+.portfolio-more summary::-webkit-details-marker {
+    display: none;
+}
+
+.portfolio-more summary::after {
+    content: "＋";
+    margin-left: 8px;
+}
+
+.portfolio-more[open] summary::after {
+    content: "−";
+}
+
+.portfolio-more summary:hover {
+    background: #F2F6FF;
+}
+
+.portfolio-extra-list {
+    margin-top: 16px;
 }
 
 
@@ -326,21 +375,25 @@ html[data-theme="dark"] .portfolio-category-header {
     border-color: #405064;
 }
 
+html[data-theme="dark"] .portfolio-category-header h2 {
+    color: #E1E7EF;
+}
+
 html[data-theme="dark"] .portfolio-category-header span {
     color: #AEBBCB;
 }
 
 html[data-theme="dark"] .portfolio-card {
-    background-color: #2A3849;
+    background: #2A3849;
 }
 
 html[data-theme="dark"] .portfolio-image-wrapper,
-html[data-theme="dark"] .portfolio-image-wrapper img {
-    background-color: #FFFFFF !important;
+html[data-theme="dark"] .portfolio-image {
+    background: #FFFFFF;
 }
 
 html[data-theme="dark"] .portfolio-card-body {
-    background-color: #35465A;
+    background: #35465A;
 }
 
 html[data-theme="dark"] .portfolio-card-title {
@@ -351,32 +404,37 @@ html[data-theme="dark"] .portfolio-card-description {
     color: #AEBBCB;
 }
 
-html[data-theme="dark"] .portfolio-card-link:hover .portfolio-card-title {
-    color: #0D6EFD !important;
+html[data-theme="dark"] .portfolio-more summary {
+    border-color: #405064;
+    color: #8AB4F8;
+}
+
+html[data-theme="dark"] .portfolio-more summary:hover {
+    background: #35465A;
 }
 
 
 /* =================================
-   Tablet: Two Columns
+   Tablet
 ================================= */
 
-@media (max-width: 1050px) and (min-width: 768px) {
+@media (max-width: 991px) {
 
-    .portfolio-grid {
-        grid-template-columns: repeat(2, 300px);
+    .portfolio-category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
 }
 
 
 /* =================================
-   Mobile: One Column
+   Mobile
 ================================= */
 
-@media (max-width: 767px) {
+@media (max-width: 600px) {
 
     .portfolio-header {
-        margin-bottom: 55px;
+        margin-bottom: 45px;
     }
 
     .portfolio-header h1 {
@@ -384,38 +442,20 @@ html[data-theme="dark"] .portfolio-card-link:hover .portfolio-card-title {
     }
 
     .portfolio-header p {
-        font-size: 1.05rem;
+        font-size: 1rem;
     }
 
-    .portfolio-category-header span {
+    .portfolio-category-grid {
+        grid-template-columns: 1fr;
+        gap: 38px;
+    }
+
+    .portfolio-category-header h2 {
         font-size: 1.3rem;
     }
 
-    .portfolio-grid {
-        grid-template-columns: minmax(0, 300px);
-        justify-content: center;
-        gap: 24px;
-    }
-
-    .portfolio-grid-item,
-    .portfolio-card-link,
-    .portfolio-card {
-        width: 100%;
-        max-width: 300px;
-    }
-
     .portfolio-image-wrapper {
-        height: 180px;
-        min-height: 180px;
-        max-height: 180px;
-    }
-
-    .portfolio-card-body {
-        padding: 14px 12px;
-    }
-
-    .portfolio-card-title {
-        font-size: 1.4rem;
+        height: 190px;
     }
 
 }
