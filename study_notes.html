@@ -12,62 +12,125 @@ permalink: /study_notes.html
     <header class="study-home-header">
         <h1>Study Notes</h1>
         <p>
-            Courses, learning materials, technical notes,
-            and summaries across machine learning, artificial intelligence,
-            bioinformatics, and computer science.
+            Course notes, chapter summaries, and technical learning resources.
         </p>
     </header>
 
-    <!-- Course Grid -->
-    {% assign courses = site.courses | sort: "title" %}
 
-    <div class="study-course-grid">
+    <!-- Knowledge Tags -->
+    <div class="study-notes-tags" id="study-notes-tags">
+
+        <button class="study-tag active" data-filter="all">
+            All
+        </button>
+
+    </div>
+
+
+    <!-- Chapters Grouped by Course -->
+    <div class="study-chapters-container">
+
+        {% assign courses = site.courses | sort: "title" %}
 
         {% for course in courses %}
 
             {% assign chapters = site.study_notes
-                | where: "course_id", course.course_id %}
+                | where: "course_id", course.course_id
+                | sort: "chapter_number" %}
 
-            <a href="{{ course.url | relative_url }}"
-               class="study-course-link">
+            {% if chapters.size > 0 %}
 
-                <article class="study-course-card">
+                <section class="study-course-section">
 
-                    <div class="study-course-card-body">
+                    <!-- Course Heading -->
+                    <div class="study-course-heading">
 
-                        {% if course.category %}
-                            <div class="study-course-category">
-                                {{ course.category }}
-                            </div>
-                        {% endif %}
+                        <div>
+                            <h2>
+                                <a href="{{ course.url | relative_url }}">
+                                    {{ course.title }}
+                                </a>
+                            </h2>
 
-                        <h2>{{ course.title }}</h2>
-
-                        {% if course.description %}
-                            <p>{{ course.description }}</p>
-                        {% endif %}
-
-                        <div class="study-course-meta">
-                            <span>
-                                <i class="fas fa-book-open"></i>
-                                {{ chapters.size }} Chapters
-                            </span>
-
-                            {% if course.institution %}
-                                <span class="study-meta-dot">·</span>
-                                <span>{{ course.institution }}</span>
+                            {% if course.category %}
+                                <span class="study-course-category">
+                                    {{ course.category }}
+                                </span>
                             {% endif %}
                         </div>
 
+                        <span class="study-course-count">
+                            {{ chapters.size }} Chapters
+                        </span>
+
                     </div>
 
-                </article>
 
-            </a>
+                    <!-- Chapter List -->
+                    <ol class="study-chapter-list">
+
+                        {% for chapter in chapters %}
+
+                            <li class="study-chapter-item"
+                                data-tags="{{ chapter.tags | join: '|' | downcase }}">
+
+                                <a href="{{ chapter.url | relative_url }}"
+                                   class="study-chapter-link">
+
+                                    <span class="study-chapter-number">
+                                        {{ chapter.chapter_number | prepend: "00" | slice: -2, 2 }}
+                                    </span>
+
+                                    <span class="study-chapter-info">
+
+                                        <strong>
+                                            {{ chapter.title }}
+                                        </strong>
+
+                                        {% if chapter.description %}
+                                            <span class="study-chapter-description">
+                                                {{ chapter.description }}
+                                            </span>
+                                        {% endif %}
+
+                                        {% if chapter.tags %}
+                                            <span class="study-chapter-tags">
+
+                                                {% for tag in chapter.tags %}
+                                                    <span># {{ tag }}</span>
+                                                {% endfor %}
+
+                                            </span>
+                                        {% endif %}
+
+                                    </span>
+
+                                    <span class="study-chapter-arrow">
+                                        <i class="fas fa-arrow-right"></i>
+                                    </span>
+
+                                </a>
+
+                            </li>
+
+                        {% endfor %}
+
+                    </ol>
+
+                </section>
+
+            {% endif %}
 
         {% endfor %}
 
     </div>
+
+
+    <!-- No Results -->
+    <p id="study-no-results" class="study-no-results" style="display:none;">
+        No chapters found for this tag.
+    </p>
+
 
     {% if courses.size == 0 %}
         <p class="study-empty">
@@ -86,115 +149,232 @@ permalink: /study_notes.html
 
 .study-home-header {
     text-align: center;
-    padding: 35px 0 65px;
+    padding: 30px 0 35px;
 }
 
 .study-home-header h1 {
-    font-size: 3.5rem;
-    font-weight: 400;
-    color: #222;
-    margin-bottom: 18px;
+    font-size: 2.5rem;
+    font-weight: 500;
+    color: #0D6EFD;
+    margin-bottom: 12px;
 }
 
 .study-home-header p {
-    max-width: 850px;
+    max-width: 750px;
     margin: 0 auto;
-    font-size: 1.2rem;
+    font-size: 1.05rem;
     font-weight: 300;
-    line-height: 1.7;
+    line-height: 1.6;
     color: #666;
 }
 
 
 /* =================================
-   Course Grid
+   Knowledge Tags - al-folio Style
 ================================= */
 
-.study-course-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px;
-    padding: 30px 10px;
+.study-notes-tags {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    padding: 25px 10px;
+    margin-bottom: 35px;
+
     border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
 }
 
-.study-course-link {
-    display: block;
-    text-decoration: none !important;
-    color: inherit !important;
+.study-tag {
+    position: relative;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    color: #B026A8;
+    font-size: 1.05rem;
+    font-weight: 400;
+
+    padding: 5px 18px;
+    cursor: pointer;
+
+    transition: color 0.2s ease;
 }
 
-.study-course-card {
-    height: 100%;
-    min-height: 225px;
+.study-tag::before {
+    content: "# ";
+    color: #888;
+}
+
+.study-tag:not(:last-child)::after {
+    content: "•";
+    position: absolute;
+    right: -4px;
+    color: #888;
+}
+
+.study-tag:hover,
+.study-tag.active {
+    color: #0D6EFD;
+}
+
+.study-tag.active {
+    font-weight: 600;
+}
+
+
+/* =================================
+   Course Sections
+================================= */
+
+.study-course-section {
+    margin-bottom: 40px;
+}
+
+.study-course-heading {
     display: flex;
-    background: #fff;
-    border: 1px solid #e5e5e5;
-    border-radius: 5px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding-bottom: 15px;
+    margin-bottom: 5px;
+
+    border-bottom: 1px solid #ddd;
 }
 
-.study-course-link:hover .study-course-card {
-    transform: translateY(-3px);
-    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.15);
+.study-course-heading h2 {
+    font-size: 1.65rem;
+    font-weight: 500;
+    margin: 0 0 5px;
 }
 
-.study-course-card-body {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    padding: 28px;
+.study-course-heading h2 a {
+    color: #222;
+    text-decoration: none;
+}
+
+.study-course-heading h2 a:hover {
+    color: #0D6EFD;
 }
 
 .study-course-category {
     color: #B026A8;
-    font-size: 0.9rem;
-    margin-bottom: 12px;
+    font-size: 0.85rem;
 }
 
-.study-course-card h2 {
-    font-size: 1.75rem;
+.study-course-count {
+    color: #999;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+
+/* =================================
+   Chapter List
+================================= */
+
+.study-chapter-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.study-chapter-item {
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.study-chapter-link {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    padding: 17px 12px;
+
+    text-decoration: none !important;
+    color: inherit !important;
+
+    transition: background 0.2s ease;
+}
+
+.study-chapter-link:hover {
+    background: #f5f8fc;
+}
+
+.study-chapter-number {
+    flex: 0 0 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: #f0f3f8;
+    color: #555;
+
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.study-chapter-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 5px;
+}
+
+.study-chapter-info strong {
+    font-size: 1.05rem;
     font-weight: 500;
-    line-height: 1.3;
-    color: #111;
-    margin: 0 0 15px;
+    color: #222;
     transition: color 0.2s ease;
 }
 
-.study-course-link:hover h2 {
+.study-chapter-link:hover .study-chapter-info strong {
     color: #0D6EFD;
 }
 
-.study-course-card p {
-    font-size: 1rem;
-    line-height: 1.6;
-    color: #555;
-    margin-bottom: 25px;
+.study-chapter-description {
+    color: #777;
+    font-size: 0.9rem;
+    line-height: 1.5;
 }
 
-.study-course-meta {
+.study-chapter-tags {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-    margin-top: auto;
-    color: #999;
-    font-size: 0.95rem;
+    gap: 12px;
+    margin-top: 3px;
 }
 
-.study-course-meta i {
-    margin-right: 5px;
+.study-chapter-tags span {
+    color: #B026A8;
+    font-size: 0.82rem;
 }
 
-.study-meta-dot {
-    color: #999;
+.study-chapter-arrow {
+    color: #aaa;
+    padding-left: 8px;
 }
 
+.study-chapter-link:hover .study-chapter-arrow {
+    color: #0D6EFD;
+}
+
+
+/* =================================
+   Empty States
+================================= */
+
+.study-no-results,
 .study-empty {
     text-align: center;
+    padding: 35px;
     color: #888;
-    padding: 40px;
 }
 
 
@@ -203,39 +383,77 @@ permalink: /study_notes.html
 ================================= */
 
 html[data-theme="dark"] .study-home-header h1 {
-    color: #E1E7EF;
+    color: #8AB4F8;
 }
 
 html[data-theme="dark"] .study-home-header p {
     color: #AEBBCB;
 }
 
-html[data-theme="dark"] .study-course-grid {
+html[data-theme="dark"] .study-notes-tags {
     border-color: #405064;
 }
 
-html[data-theme="dark"] .study-course-card {
-    background: #2A3849;
-    border-color: #405064;
-}
-
-html[data-theme="dark"] .study-course-category {
+html[data-theme="dark"] .study-tag {
     color: #C58BCB;
 }
 
-html[data-theme="dark"] .study-course-card h2 {
-    color: #E1E7EF;
+html[data-theme="dark"] .study-tag::before,
+html[data-theme="dark"] .study-tag::after {
+    color: #AEBBCB;
 }
 
-html[data-theme="dark"] .study-course-link:hover h2 {
+html[data-theme="dark"] .study-tag:hover,
+html[data-theme="dark"] .study-tag.active {
     color: #8AB4F8;
 }
 
-html[data-theme="dark"] .study-course-card p {
-    color: #C2CCDA;
+html[data-theme="dark"] .study-course-heading {
+    border-color: #405064;
 }
 
-html[data-theme="dark"] .study-course-meta {
+html[data-theme="dark"] .study-course-heading h2 a {
+    color: #E1E7EF;
+}
+
+html[data-theme="dark"] .study-course-heading h2 a:hover {
+    color: #8AB4F8;
+}
+
+html[data-theme="dark"] .study-course-category,
+html[data-theme="dark"] .study-chapter-tags span {
+    color: #C58BCB;
+}
+
+html[data-theme="dark"] .study-course-count {
+    color: #AEBBCB;
+}
+
+html[data-theme="dark"] .study-chapter-item {
+    border-color: #405064;
+}
+
+html[data-theme="dark"] .study-chapter-link:hover {
+    background: #2A3849;
+}
+
+html[data-theme="dark"] .study-chapter-number {
+    background: #35465A;
+    color: #E1E7EF;
+}
+
+html[data-theme="dark"] .study-chapter-info strong {
+    color: #E1E7EF;
+}
+
+html[data-theme="dark"] .study-chapter-link:hover .study-chapter-info strong,
+html[data-theme="dark"] .study-chapter-link:hover .study-chapter-arrow {
+    color: #8AB4F8;
+}
+
+html[data-theme="dark"] .study-chapter-description,
+html[data-theme="dark"] .study-no-results,
+html[data-theme="dark"] .study-empty {
     color: #AEBBCB;
 }
 
@@ -244,37 +462,188 @@ html[data-theme="dark"] .study-course-meta {
    Responsive
 ================================= */
 
-@media (max-width: 767px) {
-    .study-course-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-}
-
 @media (max-width: 600px) {
+
     .study-home-header {
-        padding: 25px 0 40px;
+        padding: 25px 0 30px;
     }
 
     .study-home-header h1 {
-        font-size: 2.4rem;
+        font-size: 2.2rem;
     }
 
     .study-home-header p {
         font-size: 1rem;
     }
 
-    .study-course-card {
-        min-height: 200px;
+    .study-notes-tags {
+        padding: 20px 5px;
     }
 
-    .study-course-card-body {
-        padding: 22px;
+    .study-tag {
+        font-size: 0.95rem;
+        padding: 5px 12px;
     }
 
-    .study-course-card h2 {
-        font-size: 1.45rem;
+    .study-course-heading h2 {
+        font-size: 1.3rem;
     }
+
+    .study-chapter-link {
+        gap: 12px;
+        padding: 15px 5px;
+    }
+
+    .study-chapter-number {
+        flex-basis: 36px;
+        height: 36px;
+    }
+
+    .study-chapter-info strong {
+        font-size: 0.95rem;
+    }
+
 }
 
 </style>
+
+
+<!-- =================================
+     Knowledge Tag Filtering
+================================= -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const tagContainer = document.getElementById("study-notes-tags");
+
+    const chapters = Array.from(
+        document.querySelectorAll(".study-chapter-item")
+    );
+
+    const courseSections = Array.from(
+        document.querySelectorAll(".study-course-section")
+    );
+
+    const noResults = document.getElementById("study-no-results");
+
+    if (!tagContainer) return;
+
+
+    // Collect unique tags from all chapters
+    const tagMap = new Map();
+
+    chapters.forEach(function (chapter) {
+
+        const tags = (chapter.dataset.tags || "")
+            .split("|")
+            .map(tag => tag.trim())
+            .filter(Boolean);
+
+        tags.forEach(function (tag) {
+
+            const key = tag.toLowerCase();
+
+            if (!tagMap.has(key)) {
+                tagMap.set(key, tag);
+            }
+
+        });
+
+    });
+
+
+    // Sort tags alphabetically
+    const sortedTags = Array.from(tagMap.entries())
+        .sort((a, b) => a[1].localeCompare(b[1]));
+
+
+    // Create Tag buttons
+    sortedTags.forEach(function ([key, label]) {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "study-tag";
+        button.dataset.filter = key;
+        button.textContent = label;
+
+        tagContainer.appendChild(button);
+
+    });
+
+
+    // Filter chapters across all courses
+    function filterChapters(filter) {
+
+        let totalVisible = 0;
+
+        chapters.forEach(function (chapter) {
+
+            const tags = (chapter.dataset.tags || "")
+                .split("|")
+                .map(tag => tag.trim().toLowerCase());
+
+            const visible =
+                filter === "all" || tags.includes(filter);
+
+            chapter.hidden = !visible;
+
+            if (visible) {
+                totalVisible++;
+            }
+
+        });
+
+
+        // Hide courses without matching chapters
+        courseSections.forEach(function (section) {
+
+            const visibleChapters = section.querySelectorAll(
+                ".study-chapter-item:not([hidden])"
+            );
+
+            section.hidden = visibleChapters.length === 0;
+
+            const countLabel = section.querySelector(
+                ".study-course-count"
+            );
+
+            if (countLabel) {
+                countLabel.textContent =
+                    visibleChapters.length + " Chapters";
+            }
+
+        });
+
+
+        // Show empty message when no chapters match
+        noResults.style.display =
+            totalVisible === 0 ? "block" : "none";
+
+    }
+
+
+    // Tag click events
+    tagContainer.addEventListener("click", function (event) {
+
+        const button = event.target.closest(".study-tag");
+
+        if (!button) return;
+
+        tagContainer.querySelectorAll(".study-tag").forEach(function (item) {
+            item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        filterChapters(button.dataset.filter);
+
+    });
+
+
+    // Initial state: show all chapters
+    filterChapters("all");
+
+});
+</script>
