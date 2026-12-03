@@ -37,6 +37,8 @@ plugins:
 collections:
   portfolio:
     output: true
+  courses:
+    output: true
   study_notes:
     output: true
   publications:
