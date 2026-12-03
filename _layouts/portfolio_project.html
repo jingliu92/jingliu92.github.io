@@ -39,8 +39,12 @@
     <link rel="stylesheet" href="{{ '/assets/css/global.css' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}">
 
-    <!-- Portfolio Project Dark Mode Styles -->
+    <!-- Portfolio Project Dark Mode and TOC Styles -->
     <style>
+
+        /* =================================
+           Dark Mode
+        ================================= */
 
         html[data-theme="dark"] body.bg-light {
             background-color: #202C3A !important;
@@ -70,7 +74,7 @@
             color: #E1E7EF;
         }
 
-        /* Links */
+        /* Article links */
         html[data-theme="dark"] .blog-content a {
             color: #8AB4F8;
         }
@@ -88,29 +92,6 @@
         html[data-theme="dark"] .blog-main .badge-light {
             background-color: #405064 !important;
             color: #E1E7EF !important;
-        }
-
-        /* Table of Contents */
-        html[data-theme="dark"] .blog-toc-sidebar {
-            color: #E1E7EF;
-            border-color: #405064;
-        }
-
-        html[data-theme="dark"] .blog-toc-nav {
-            color: #E1E7EF;
-        }
-
-        html[data-theme="dark"] .blog-toc-title {
-            color: #E1E7EF !important;
-        }
-
-        html[data-theme="dark"] .blog-toc-list a {
-            color: #AEBBCB !important;
-        }
-
-        html[data-theme="dark"] .blog-toc-list a:hover,
-        html[data-theme="dark"] .blog-toc-list a.active {
-            color: #8AB4F8 !important;
         }
 
         /* Horizontal rules */
@@ -148,6 +129,49 @@
         /* Math */
         html[data-theme="dark"] .blog-content .katex {
             color: #E1E7EF;
+        }
+
+
+        /* =================================
+           Table of Contents
+        ================================= */
+
+        /* Light Mode - Default */
+        .blog-toc-list a {
+            color: #888888;
+            text-decoration: none;
+            transition: color 0.2s ease, font-weight 0.2s ease;
+        }
+
+        /* Hover and active heading */
+        .blog-toc-list a:hover,
+        .blog-toc-list a.toc-active {
+            color: #0D6EFD !important;
+            font-weight: 600;
+        }
+
+        /* Dark Mode - TOC */
+        html[data-theme="dark"] .blog-toc-sidebar {
+            color: #E1E7EF;
+            border-color: #405064;
+        }
+
+        html[data-theme="dark"] .blog-toc-nav {
+            color: #E1E7EF;
+        }
+
+        html[data-theme="dark"] .blog-toc-title {
+            color: #E1E7EF !important;
+        }
+
+        html[data-theme="dark"] .blog-toc-list a {
+            color: #AEBBCB !important;
+        }
+
+        html[data-theme="dark"] .blog-toc-list a:hover,
+        html[data-theme="dark"] .blog-toc-list a.toc-active {
+            color: #8AB4F8 !important;
+            font-weight: 600;
         }
 
     </style>
@@ -238,7 +262,7 @@
     <script src="//cdnjs.cloudflare.com/ajax/libs/jquery.lazy/1.7.9/jquery.lazy.min.js"></script>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
-            integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhZsWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+            integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
             crossorigin="anonymous"></script>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/js/bootstrap.min.js"
