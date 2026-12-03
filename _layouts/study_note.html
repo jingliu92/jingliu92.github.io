@@ -1,0 +1,244 @@
+---
+layout: default
+---
+
+<div class="study-note-detail">
+
+    <article class="study-note-article">
+
+        <!-- Article Header -->
+        <header class="study-note-detail-header">
+
+            <h1>{{ page.title }}</h1>
+
+            {% if page.description %}
+                <p class="study-note-detail-description">
+                    {{ page.description }}
+                </p>
+            {% endif %}
+
+            <div class="study-note-detail-meta">
+
+                <span>
+                    <i class="fas fa-calendar-alt"></i>
+                    {{ page.date | date: "%B %d, %Y" }}
+                </span>
+
+                {% if page.reading_time %}
+                    <span>·</span>
+                    <span>{{ page.reading_time }} min read</span>
+                {% endif %}
+
+            </div>
+
+            {% if page.tags %}
+                <div class="study-note-detail-tags">
+
+                    {% for tag in page.tags %}
+                        <span># {{ tag }}</span>
+                    {% endfor %}
+
+                </div>
+            {% endif %}
+
+        </header>
+
+
+        <!-- Article Content -->
+        <div class="study-note-content">
+            {{ content }}
+        </div>
+
+
+        <!-- Back to Study Notes -->
+        <div class="study-note-back">
+            <a href="{{ '/study_notes.html' | relative_url }}">
+                ← Back to Study Notes
+            </a>
+        </div>
+
+    </article>
+
+</div>
+
+
+<style>
+
+/* =================================
+   Study Note Detail
+================================= */
+
+.study-note-detail {
+    max-width: 950px;
+    margin: 30px auto 60px;
+}
+
+.study-note-article {
+    background: #FFFFFF;
+    padding: 45px 50px;
+    border-radius: 8px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.study-note-detail-header {
+    margin-bottom: 35px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #E5E5E5;
+}
+
+.study-note-detail-header h1 {
+    font-size: 2.8rem;
+    font-weight: 500;
+    color: #222;
+    margin-bottom: 15px;
+}
+
+.study-note-detail-description {
+    color: #666;
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+.study-note-detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: #999;
+    margin-top: 18px;
+}
+
+.study-note-detail-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 18px;
+}
+
+.study-note-detail-tags span {
+    color: #B026A8;
+    font-size: 0.95rem;
+}
+
+.study-note-content {
+    color: #333;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.study-note-content h1,
+.study-note-content h2,
+.study-note-content h3,
+.study-note-content h4 {
+    color: #222;
+    margin-top: 35px;
+    margin-bottom: 15px;
+}
+
+.study-note-content a {
+    color: #0D6EFD;
+}
+
+.study-note-content img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 20px auto;
+}
+
+.study-note-content pre {
+    overflow-x: auto;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.study-note-content blockquote {
+    border-left: 4px solid #0D6EFD;
+    padding-left: 18px;
+    color: #666;
+}
+
+.study-note-back {
+    margin-top: 45px;
+    padding-top: 20px;
+    border-top: 1px solid #E5E5E5;
+}
+
+.study-note-back a {
+    color: #0D6EFD;
+    text-decoration: none;
+}
+
+.study-note-back a:hover {
+    text-decoration: underline;
+}
+
+
+/* =================================
+   Dark Mode
+================================= */
+
+html[data-theme="dark"] .study-note-article {
+    background: #2A3849;
+}
+
+html[data-theme="dark"] .study-note-detail-header {
+    border-color: #405064;
+}
+
+html[data-theme="dark"] .study-note-detail-header h1,
+html[data-theme="dark"] .study-note-content h1,
+html[data-theme="dark"] .study-note-content h2,
+html[data-theme="dark"] .study-note-content h3,
+html[data-theme="dark"] .study-note-content h4 {
+    color: #E1E7EF;
+}
+
+html[data-theme="dark"] .study-note-detail-description,
+html[data-theme="dark"] .study-note-content {
+    color: #E1E7EF;
+}
+
+html[data-theme="dark"] .study-note-detail-meta {
+    color: #AEBBCB;
+}
+
+html[data-theme="dark"] .study-note-detail-tags span {
+    color: #C58BCB;
+}
+
+html[data-theme="dark"] .study-note-content a,
+html[data-theme="dark"] .study-note-back a {
+    color: #8AB4F8;
+}
+
+html[data-theme="dark"] .study-note-content blockquote {
+    color: #AEBBCB;
+    border-color: #8AB4F8;
+}
+
+html[data-theme="dark"] .study-note-back {
+    border-color: #405064;
+}
+
+
+/* =================================
+   Mobile
+================================= */
+
+@media (max-width: 600px) {
+
+    .study-note-article {
+        padding: 25px 20px;
+    }
+
+    .study-note-detail-header h1 {
+        font-size: 2.1rem;
+    }
+
+    .study-note-content {
+        font-size: 1rem;
+    }
+
+}
+
+</style>
