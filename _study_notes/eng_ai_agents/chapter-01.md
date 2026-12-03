@@ -14,10 +14,7 @@ tags:
 
 # Overview
 
-● LLM people know how models are trained, prompted, aligned, and evaluated
-● Systems people know how to build reliable software: tools, APIs, environments, infrastructure…
-Expectation:
-● Lectures on foundations + hands-on building/evaluating of agents
+Learning Objective: Get familiar with an agent loop on top of LLMs, key components of agents, and problems about agent training and eval 
 
 # 1. History of agent?
 
