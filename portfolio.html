@@ -300,5 +300,38 @@ html[data-theme="dark"] .portfolio-image-wrapper {
     }
 
 }
+    /* Force portfolio images to stay inside cards */
+    .portfolio-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+        border-radius: 10px;
+}
 
+/* Image container */
+   .portfolio-image-wrapper {
+       display: block !important;
+       position: relative !important;
+       width: 100% !important;
+       height: 220px !important;
+       max-height: 220px !important;
+       overflow: hidden !important;
+       box-sizing: border-box !important;
+}
+    /* Image itself */
+    .portfolio-card img,
+    .portfolio-image {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 220px !important;
+        max-height: 220px !important;
+        object-fit: contain !important;
+        object-position: center !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        box-sizing: border-box !important;
+}
 </style>
