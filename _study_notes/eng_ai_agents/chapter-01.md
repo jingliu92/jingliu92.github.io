@@ -75,18 +75,15 @@ The emergence of modern AI agents was made possible by two important prerequisit
 
 <img width="1053" height="579" alt="image" src="https://github.com/user-attachments/assets/79991645-fed7-4bbc-96cd-206f933f6acd" />
 
+### 1.3.1 ReAct: Reasoning + Acting
 
-# Types of Machine Learning
+ReAct introduced an important change in how LLMs interact with tasks. Instead of thinking once and immediately generating an answer, the model follows an iterative loop as it continuously reason, take actions, observe feedback, and adjust their next actions until the task is completed.
 
-## Supervised Learning
+### 1.3.2 Two Dimensions of Agent Improvement
+ 
+- <ins>Stronger Foundation Models<ins>: More capable LLMs enable agents to reason better, make fewer mistakes, and handle longer tasks.
+- <ins>Better Agent Engineering<ins>: Improvements in agent architectures, tool integration, and execution enable agents to accomplish increasingly complex real-world tasks.
 
-Supervised learning uses labeled training data.
+# 2. Agent architectures
 
-## Unsupervised Learning
-
-Unsupervised learning identifies patterns in unlabeled data.
-
-# Summary
-
-This chapter introduces the fundamental concepts of machine learning.
-Class Schedule
+An LLM agent is more than just a language model. It is a system built around an LLM that can reason, plan, remember previous interactions, use tools, and interact with an external environment.
