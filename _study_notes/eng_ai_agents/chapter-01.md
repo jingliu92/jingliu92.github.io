@@ -84,6 +84,18 @@ ReAct introduced an important change in how LLMs interact with tasks. Instead of
 - <ins>Stronger Foundation Models<ins>: More capable LLMs enable agents to reason better, make fewer mistakes, and handle longer tasks.
 - <ins>Better Agent Engineering<ins>: Improvements in agent architectures, tool integration, and execution enable agents to accomplish increasingly complex real-world tasks.
 
-# 2. Agent architectures
+# 2. Agent Architectures
 
 An LLM agent is more than just a language model. It is a system built around an LLM that can reason, plan, remember previous interactions, use tools, and interact with an external environment.
+
+<img width="1026" height="537" alt="image" src="https://github.com/user-attachments/assets/d990707e-ff09-4846-b849-02b1bd7d85fa" />
+
+## 2.1 Planning & Reasoning--CoT, ReAct, and Reflexion
+
+<span style="color: #005000;"> Planning and reasoning </span>  are essential components of LLM agents. They enable agents to decide what to do, break complex tasks into smaller steps, evaluate observations, and adjust their actions.
+
+### 2.1 What does reasoning mean?
+
+For LLMs: intermediate generations that imitate various (but not all) human mental processes 
+For agents: internal actions that update the agent’s own state
+
