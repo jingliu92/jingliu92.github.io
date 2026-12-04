@@ -28,7 +28,7 @@ Note: Deep Q Network (DQN)
 
 ## 1.2 LLMs Era
 
-The major shift in the LLM era was the introduction of LLMs built on <span style="color: #0072B5;"> Transformer architectures.</span>, which brought two important capabilities: **reasoning and tool use**.
+The major shift in the LLM era was the introduction of LLMs built on <span style="color: #005000;"> Transformer architectures.</span>, which brought two important capabilities: **reasoning and tool use**.
 
 <img width="993" height="547" alt="image" src="https://github.com/user-attachments/assets/b548a2d4-86ce-434d-b570-99d7e574f37d" />
 
@@ -49,7 +49,32 @@ In-context learning does not require gradient updates or retraining. The model p
 - Break complex problems into intermediate reasoning steps.
 - Work through the problem rather than immediately generating an answer.
 - Improve accuracy on certain reasoning tasks.
+
 ### 1.2.3 Tool Use: WebGPT
+
+LLMs have limitations because they primarily rely on knowledge encoded in their model parameters. <span style="color: #005000;"> WebGPT </span> demonstrated how language models could use a web browser to retrieve online information rather than relying entirely on internal knowledge.
+
+This opened the door to **browser-based agents** that can interact with external information sources.
+
+### 1.2.4 MRKL: Modular Reasoning, Knowledge, and Language
+
+MRKL introduced a modular architecture that connects language models with specialized external tools.
+
+The model determines which external expert or tool should handle a particular request.
+
+For example:
+- Weather question → Weather API
+- Coding task → Python programming tool
+- Mathematical problem → Calculator
+
+This allows the model to delegate tasks to specialized tools instead of attempting to solve everything by itself.
+
+## 1.3 The Emergence and Evolution of LLM-Based Agents (2022–Present)
+
+The emergence of modern AI agents was made possible by two important prerequisites: **LLM reasoning capabilities and tool use**. The next breakthrough was combining these capabilities into systems that can continuously think, act, and observe.
+
+<img width="1053" height="579" alt="image" src="https://github.com/user-attachments/assets/79991645-fed7-4bbc-96cd-206f933f6acd" />
+
 
 # Types of Machine Learning
 
