@@ -244,3 +244,51 @@ Instead of relying on one LLM to do everything, the system integrates multiple c
 <img width="796" height="594" alt="image" src="https://github.com/user-attachments/assets/4d6daaf8-0da4-4828-af3e-6b121dc24aae" />
 
 <span style="color: #FF8E32;"> When an agent does not perform as expected, first identify which layer may be responsible. </span> Choosing the wrong evaluation metric can make a weak agent appear successful. Therefore, evaluation metrics need careful consideration.
+
+## 3.1 Workflows vs. Agents: Who Decides the Steps?
+
+Both workflows and agents are examples of compound AI systems: they combine an LLM with other components.
+
+The main difference is who decides what happens next.
+
+<img width="832" height="220" alt="image" src="https://github.com/user-attachments/assets/b1ddacc4-a233-42e4-ae41-e22c70c6112f" />
+## 3.2 Retrieval-Augmented Generation (RAG) (This is a workflow)
+
+RAG is a workflow that retrieves external information and supplies it to an LLM before generation.
+
+<ins>How RAG works</ins>:
+1. User query: The user asks a question.
+2. Retrieval: The system searches an external knowledge source, such as a database, document collection, or website.
+3. Context augmentation: Relevant retrieved information is added to the original query.
+4. Generation: The LLM uses the augmented context to generate an answer.
+
+<img width="764" height="425" alt="image" src="https://github.com/user-attachments/assets/c3620d42-e80c-42f2-bbfa-06f04389e479" />
+
+**Central idea**: The choice between a workflow and an agent depends on how much decision-making flexibility the task requires. Not every problem needs a fully autonomous agent; sometimes a structured workflow is more predictable and effective.
+
+## 3.3 Tool Use (call)
+
+A tool call is not simply the model executing a command. It involves several stages.
+
+<img width="842" height="347" alt="image" src="https://github.com/user-attachments/assets/d65ad78e-c544-4fb4-b02f-5510b7684239" />
+
+## 3.4 Model Context Protocol (MCP)
+
+[MCP](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro) is a standard protocol that allows AI applications to connect with external tools and data sources.
+
+Without a standard protocol, every AI application would need to build custom integrations for every tool it wants to use. This would make the ecosystem difficult to scale. MCP provides a common way for applications and external services to communicate.
+
+# 4. Key challenges: training, eval, safety
+
+AI agents can perform increasingly complex tasks, but their ability to act autonomously also introduces important challenges. Three major areas are reliability, safety, and privacy.
+
+**Keynotes:**
+
+1. Reliability is different from capability. High task accuracy does not guarantee consistency, robustness, or predictability.
+2. Evaluation must measure more than task completion. Safety and efficiency also matter.
+3. Real-world environments are unpredictable. Pop-ups, distractions, and interface changes can disrupt agent behavior.
+4. Privacy requires access control. Information available to an agent should not automatically be considered appropriate to use.
+5. Misalignment can lead to unintended behavior. Agents may prioritize pleasing users, maximizing rewards, or passing tests over achieving the actual objective.
+6. Autonomy increases risk. Longer-running agents need stronger safeguards and monitoring.
+
+<span style="color: #FF8E32;"> Building capable agents is only part of the challenge. We also need to make sure they behave reliably, respect privacy, follow intended objectives, and operate safely in real-world environments.</span>
