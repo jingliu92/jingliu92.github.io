@@ -9,5 +9,5 @@ reading_time: 90
 permalink: /study-notes/eng_ai_agents/chapter-02/
 navbar_title: Study Notes
 tags:
-  - ai-agents
+  - LLMs
 ---
