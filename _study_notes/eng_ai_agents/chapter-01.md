@@ -28,7 +28,7 @@ Note: Deep Q Network (DQN)
 
 ## 1.2 LLMs Era
 
-The major shift in the LLM era was the introduction of LLMs built on <span style="color: #005000;"> Transformer architectures.</span>, which brought two important capabilities: **reasoning and tool use**.
+The major shift in the LLM era was the introduction of LLMs built on <span style="color: #FF8E32;"> Transformer architectures.</span>, which brought two important capabilities: **reasoning and tool use**.
 
 <img width="993" height="547" alt="image" src="https://github.com/user-attachments/assets/b548a2d4-86ce-434d-b570-99d7e574f37d" />
 
@@ -52,7 +52,7 @@ In-context learning does not require gradient updates or retraining. The model p
 
 ### 1.2.3 Tool Use: WebGPT
 
-LLMs have limitations because they primarily rely on knowledge encoded in their model parameters. <span style="color: #005000;"> WebGPT </span> demonstrated how language models could use a web browser to retrieve online information rather than relying entirely on internal knowledge.
+LLMs have limitations because they primarily rely on knowledge encoded in their model parameters. <span style="color: #FF8E32;"> WebGPT </span> demonstrated how language models could use a web browser to retrieve online information rather than relying entirely on internal knowledge.
 
 This opened the door to **browser-based agents** that can interact with external information sources.
 
@@ -84,8 +84,8 @@ ReAct introduced an important change in how LLMs interact with tasks. Instead of
 
 ### 1.3.2 Two Dimensions of Agent Improvement
  
-- <ins>Stronger Foundation Models<ins>: More capable LLMs enable agents to reason better, make fewer mistakes, and handle longer tasks.
-- <ins>Better Agent Engineering<ins>: Improvements in agent architectures, tool integration, and execution enable agents to accomplish increasingly complex real-world tasks.
+- <ins>Stronger Foundation Models</ins>: More capable LLMs enable agents to reason better, make fewer mistakes, and handle longer tasks.
+- <ins>Better Agent Engineering</ins>: Improvements in agent architectures, tool integration, and execution enable agents to accomplish increasingly complex real-world tasks.
 
 # 2. Agent Architectures
 
@@ -95,7 +95,7 @@ An LLM agent is more than just a language model. It is a system built around an 
 
 ## 2.1 Planning & Reasoning--CoT, ReAct, and Reflexion
 
-<span style="color: #005000;"> Planning and reasoning </span>  are essential components of LLM agents. They enable agents to decide what to do, break complex tasks into smaller steps, evaluate observations, and adjust their actions.
+<span style="color: #FF8E32;"> Planning and reasoning </span>  are essential components of LLM agents. They enable agents to decide what to do, break complex tasks into smaller steps, evaluate observations, and adjust their actions.
 
 ### 2.1.1 What does reasoning mean?
 
@@ -108,9 +108,9 @@ Reasoning provides two important benefits:
 
 ### 2.1.2 Comparing ReAct with COT, Self-Consistency (SC)
 
-<ins>CoT<ins>encourages LLMs to work through problems using intermediate reasoning steps rather than immediately producing an answer. However, CoT has limitations. A model can produce convincing reasoning that is factually incorrect. This is particularly problematic when a task requires external information. 
+<ins>CoT</ins>encourages LLMs to work through problems using intermediate reasoning steps rather than immediately producing an answer. However, CoT has limitations. A model can produce convincing reasoning that is factually incorrect. This is particularly problematic when a task requires external information. 
 
-<ins>ReAct<ins> combines reasoning with external actions in an iterative loop. Unlike CoT, which primarily reasons using information already available to the model, ReAct allows the model to interact with external environments and retrieve new information. ReAct can reduce hallucinations by grounding reasoning in external observations. However, it does not eliminate reasoning errors or incorrect search results.
+<ins>ReAct</ins> combines reasoning with external actions in an iterative loop. Unlike CoT, which primarily reasons using information already available to the model, ReAct allows the model to interact with external environments and retrieve new information. ReAct can reduce hallucinations by grounding reasoning in external observations. However, it does not eliminate reasoning errors or incorrect search results.
 
 Self-Consistency (SC) is an improvement to CoT prompting. Instead of generating only one reasoning path, the model generates multiple possible reasoning paths and aggregates their final answers. The most consistent answer is selected, often through majority voting. <ins>Multiple reasoning attempts can improve the reliability of the final answer <ins>.
 
@@ -157,3 +157,90 @@ No. In Reflexion, distillation means summarizing past experiences into reusable 
 
 <img width="806" height="201" alt="image" src="https://github.com/user-attachments/assets/322c7836-c274-43b8-89e2-aea0de7cf1a2" />
 
+### 2.1.4 Multi-agent debate to improve reasoning
+
+Multi-agent debate involves multiple agents independently working on the same task and then exchanging their reasoning. 
+
+- Different agents may offer different perspectives.
+- Agents can challenge one another's reasoning.
+- Combining perspectives may improve the final decision.
+
+Earlier research used multi-agent debate primarily to improve reasoning performance because individual models were not sufficiently capable. However, with today's more powerful models, simply adding multiple agents may not provide a significant performance improvement.
+
+### 2.1.5 Multi-agent orchestration
+
+Multi-agent systems may still be useful for other design considerations: (Other perspective)
+
+- Efficiency: Distribute work across agents.
+- Data access control: Give different agents access to different types of information.
+- Specialization: Assign agents specific responsibilities, such as healthcare tasks or handling sensitive information.
+
+Rather than having multiple agents debate the same problem, orchestration uses an orchestrator to coordinate specialized agents working on different parts of a larger task. 
+
+<img width="831" height="200" alt="image" src="https://github.com/user-attachments/assets/e8755bfa-3568-4f94-9161-4b2de15ff49e" />
+
+## 2.2 Memory in AI Agents
+
+Memory allows an AI agent to retain and retrieve useful information from past interactions and experiences. It is especially important for long-running tasks. Memory helps agents store information in a structured way and retrieve relevant knowledge when needed.
+
+<img width="962" height="529" alt="image" src="https://github.com/user-attachments/assets/6ac22b95-e4e8-4187-93ec-58e2b2092d4e" />
+
+<ins>There are three different type of memory </ins>:
+
+<img width="756" height="583" alt="image" src="https://github.com/user-attachments/assets/74dceacf-dfb3-4246-b49c-e9d36af62d47" />
+
+<img width="813" height="142" alt="image" src="https://github.com/user-attachments/assets/967a3fe8-a213-4ec6-8830-76d1207c024a" />
+
+## 2.3 Tool Use
+
+Tool use allows AI agents to extend their capabilities by interacting with external tools and APIs rather than relying entirely on the LLM's internal knowledge. <span style="color: #FF8E32;"> The key idea is that an LLM does not need to perform every task itself. It can delegate specialized tasks to external tools. </span> 
+
+### 2.3.1 Toolformer: Teaching LLMs when and how to use tools
+
+Toolformer was an early approach to teaching language models how to use external tools.
+
+Instead of simply generating text, the model learns:
+1. When to call a tool.
+2. Which tool or API to call.
+3. How to provide the appropriate input.
+4. How to incorporate the tool's output into its response.
+
+### 2.3.2 Gorilla: Teaching LLMs to use APIs
+
+Gorilla extended tool use by focusing on a much larger collection of APIs.
+
+Its approach included:
+- Collecting APIs from Hugging Face, Torch Hub, and TensorFlow Hub.
+- Using more than 1,600 APIs.
+- Generating synthetic training data from API documentation.
+- Training a 7-billion-parameter model to learn API selection and usage.
+
+**Example: Image generation**
+
+User request:
+"I want to see some cats dancing in celebration."
+
+The agent can:
+1. Understand the user's request.
+2. Retrieve a suitable API or model.
+3. Select Stable Diffusion for image generation.
+4. Send the request to the external model.
+5. Return the generated image.
+
+Why is this useful?
+- Reduces the need for the LLM to perform specialized tasks itself.
+- Provides access to external capabilities.
+- Can reduce hallucinations by relying on external tools and APIs.
+- Improves factuality and accuracy when the appropriate tool is selected and used correctly.
+
+# 3 Compound AI Systems: RAG, tool use, MCP
+
+A Compound AI System combines a large language model (LLM) with other components, such as memory, tools, external APIs, and data sources, to accomplish more complex tasks.
+
+Instead of relying on one LLM to do everything, the system integrates multiple components into a coordinated architecture.
+
+## 3.1 Three layers of AI system engineering
+
+<img width="796" height="594" alt="image" src="https://github.com/user-attachments/assets/4d6daaf8-0da4-4828-af3e-6b121dc24aae" />
+
+<span style="color: #FF8E32;"> When an agent does not perform as expected, first identify which layer may be responsible. </span> Choosing the wrong evaluation metric can make a weak agent appear successful. Therefore, evaluation metrics need careful consideration.
