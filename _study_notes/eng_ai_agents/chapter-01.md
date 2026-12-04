@@ -116,6 +116,13 @@ Self-Consistency (SC) is an improvement to CoT prompting. Instead of generating 
 
 <img width="798" height="433" alt="image" src="https://github.com/user-attachments/assets/3a22c18a-4e00-445c-a063-a065eb634846" />
 
+**Reasoning errors vs. hallucinations**
+
+<img width="804" height="112" alt="image" src="https://github.com/user-attachments/assets/552c5892-f3bc-4929-85c8-415784e7f490" />
+
+**ReAct vs. Chain-of-Thought**
+The key difference is that ReAct introduces an iterative interaction loop, while Chain-of-Thought (CoT) is generally a single reasoning pass.
+
 ### 2.1.3 Reflexion-Agents Learning from Feedback
 
 Reflexion introduces a self-reflection mechanism that allows agents to learn from previous mistakes through natural-language feedback.
@@ -135,3 +142,18 @@ How Reflexion works
 <img width="833" height="277" alt="image" src="https://github.com/user-attachments/assets/cce384e3-b2ee-4b0b-91a2-b5e65460b18d" />
 
 Reflexion can distill failed trajectories into useful experiences, guidelines, or reward signals for future behavior.
+
+**Does self-reflection require fine-tuning or training?**
+
+No. Reflection and similar self-reflection techniques generally do not require fine-tuning or gradient updates.
+
+- They are primarily implemented through prompting.
+- The model reviews its previous actions and outcomes.
+- It uses the reflection prompt to identify mistakes and adjust its future behavior.
+
+**Is reflection a form of model distillation?**
+
+No. In Reflexion, distillation means summarizing past experiences into reusable lessons, not classical knowledge distillation.
+
+<img width="806" height="201" alt="image" src="https://github.com/user-attachments/assets/322c7836-c274-43b8-89e2-aea0de7cf1a2" />
+
