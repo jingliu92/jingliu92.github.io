@@ -2,7 +2,7 @@
 layout: study_note
 title: "LLMs for Builders"
 course_id: eng_ai_agents
-chapter_number: 1
+chapter_number: 2
 date: 2026-12-04
 description: "LM Architecture, Training, Inference, LLMs for agent "
 reading_time: 90
