@@ -21,6 +21,8 @@ tags:
 
 [CS224N](https://www.youtube.com/results?search_query=cs224n): Natural Language Processing with Deep Learning
 
+The goal of this chapter is:
+
 - Understand the core design decisions that go into training and inferencing modern Large Language Models (LLMs).
 - Synthesize how these design decisions lead to limitations that impact the way in which applications leverage LLMs.
 
