@@ -44,7 +44,7 @@ Once you have the model weights and runtime code, you can run the model locally.
 
 ## 2. Model Training
 
-Training an LLM is similar to compressing a large portion of the Internet into the model's parameters (weights).
+<span style="color: #FF8E32;"> Training an LLM is similar to compressing a large portion of the Internet into the model's parameters (weights).</span>
 
 Using Llama 2 70B as an example, the training process involves three major components:
 
