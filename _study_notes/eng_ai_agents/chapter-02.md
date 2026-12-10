@@ -27,3 +27,5 @@ The goal of this chapter is:
 - Synthesize how these design decisions lead to limitations that impact the way in which applications leverage LLMs.
 
 # 2. What is a Language Model?
+
+<img width="1032" height="403" alt="image" src="https://github.com/user-attachments/assets/15e91a32-ffc4-41b7-9a77-214b11b2273a" />
