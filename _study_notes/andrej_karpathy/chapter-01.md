@@ -51,3 +51,47 @@ Using Llama 2 70B as an example, the training process involves three major compo
 1. Training data: Collect a massive amount of text from the Internet, typically through web crawling.
 2. Computing resources: Use a large GPU cluster to process the training data.
 3. Training process: Train the neural network to learn patterns and relationships in the text, producing billions of parameters.
+
+The model does not store an exact copy of the training dataset. Instead, it learns patterns, relationships, facts, and linguistic structures that are encoded in its parameters.
+
+For modern frontier models, training can require:
+- Much larger datasets.
+- Much larger GPU clusters.
+- Significantly longer or more intensive training runs.
+- Tens or potentially hundreds of millions of dollars.
+  
+### 2.1 What is the neural network actually learning?
+
+At its core, a traditional language-model training objective is next-token prediction.
+
+The neural network receives a sequence of text and attempts to predict what token comes next.
+
+<img width="763" height="421" alt="image" src="https://github.com/user-attachments/assets/99371c23-2a6f-48e4-aeaf-4ab2cdeb2d6f" />
+
+Better prediction requires the model to learn a tremendous amount of information about the world and compress it to the paramters
+
+## 3. Model Inference
+
+Once the LLM Model is trained, the model inference is simple:
+
+The process is iterative:
+1. Provide an initial prompt to the model.
+2. The neural network predicts probabilities for the next token.
+3. Select (sample) a token from the probability distribution.
+4. Append the selected token to the existing sequence.
+5. Feed the updated sequence back into the model.
+6. Repeat until the model finishes generating its response.
+
+This process is called **autoregressive generation**: each newly generated token becomes part of the context used to predict subsequent tokens.
+
+<span style="color: #FF8E32;">  LLMs generate text by mimicking their training data .</span>
+
+## 4. Transformer Model Architecture
+
+The neural network architecture used by modern LLMs is called the **Transformer**.
+
+We understand the mathematical architecture of LLMs, but we don't fully understand how billions of parameters work together to produce intelligent behavior.
+
+<img width="812" height="445" alt="image" src="https://github.com/user-attachments/assets/9ce52f72-28e9-425f-b758-9426cb58b91e" />
+
+
