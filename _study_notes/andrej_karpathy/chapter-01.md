@@ -32,6 +32,7 @@ For Llama 2 70B:
 Therefore, the model's weights require approximately 140 GB of storage.
 
 <ins>B. Runtime code</ins>
+
 The runtime code is responsible for executing the neural network.
 - It implements the model architecture and forward-pass computations.
 - It loads the learned weights.
@@ -95,3 +96,4 @@ We understand the mathematical architecture of LLMs, but we don't fully understa
 <img width="812" height="445" alt="image" src="https://github.com/user-attachments/assets/9ce52f72-28e9-425f-b758-9426cb58b91e" />
 
 
+## 5. Finetuning into an Assistant
